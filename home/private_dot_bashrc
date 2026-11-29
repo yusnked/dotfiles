@@ -158,7 +158,7 @@ export RUNEWIDTH_EASTASIAN=0
 export FZF_DEFAULT_OPTS="--cycle --multi --with-shell='bash -c'
     --bind='ctrl-d:half-page-down,ctrl-u:half-page-up'
     --bind='ctrl-n:down-match,ctrl-p:up-match'
-    --bind='ctrl-o:execute-silent(test $DOTS_OS = Darwin && open {} || xdg-open {})'
+    --bind='ctrl-o:execute-silent(test \$DOTS_OS = Darwin && open {} || xdg-open {})'
     --bind='ctrl-r:toggle-sort'
     --bind='ctrl-t:toggle-preview'
     --bind='ctrl-/:toggle-wrap-word,alt-/:toggle-preview-wrap-word'
