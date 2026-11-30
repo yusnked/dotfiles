@@ -21,4 +21,10 @@ return {
             format_on_write = true,
         },
     },
+    tombi = {
+        filetypes = { 'toml' },
+        features = {
+            format_on_write = true,
+        },
+    },
 }

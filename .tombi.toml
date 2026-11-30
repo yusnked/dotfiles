@@ -1,0 +1,5 @@
+[format.rules]
+indent-style = "space"
+indent-width = 2
+line-width = 120
+string-quote-style = "double"

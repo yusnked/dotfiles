@@ -1,4 +1,4 @@
-"$schema" = 'https://starship.rs/config-schema.json'
+#:schema https://starship.rs/config-schema.json
 
 add_newline = false
 format = """
@@ -14,10 +14,10 @@ format = """
 [ ](fg:git))\
 $all
 """
-palette = 'default'
+palette = "default"
 
 [aws]
-symbol = ' '
+symbol = " "
 
 [cmd_duration]
 disabled = false
@@ -26,11 +26,11 @@ format = "[ $duration]($style) "
 [directory]
 disabled = false
 format = "$path $read_only"
-read_only = ' '
-truncation_symbol = '…/'
+read_only = " "
+truncation_symbol = "…/"
 
 [docker_context]
-symbol = ' '
+symbol = " "
 
 [git_branch]
 disabled = false
@@ -41,7 +41,7 @@ only_attached = true
 disabled = false
 format = "((󰜘 $hash)$tag )"
 tag_disabled = false
-tag_symbol = ' 󰓹 '
+tag_symbol = " 󰓹 "
 
 [git_state]
 disabled = false
@@ -52,7 +52,7 @@ disabled = false
 format = "(\\[$all_status$ahead_behind\\] )"
 
 [golang]
-symbol = '󰟓 '
+symbol = "󰟓 "
 
 [hostname]
 disabled = false
@@ -60,75 +60,76 @@ format = "$hostname"
 ssh_only = true
 
 [lua]
-symbol = ' '
+symbol = " "
 
 [nix_shell]
-symbol = ' '
+symbol = " "
 
 [nodejs]
-symbol = ' '
+symbol = " "
 
 [os]
 disabled = false
 format = " $symbol"
+
 [os.symbols]
-Alpaquita = ' '
-Alpine = ' '
-Amazon = ' '
-Android = ' '
-Arch = ' '
-Artix = ' '
-CentOS = ' '
-Debian = ' '
-DragonFly = ' '
-Emscripten = ' '
-EndeavourOS = ' '
-Fedora = ' '
-FreeBSD = ' '
-Garuda = '󰛓 '
-Gentoo = ' '
-HardenedBSD = '󰞌 '
-Illumos = '󰈸 '
-Linux = ' '
-Mabox = ' '
-Macos = ' '
-Manjaro = ' '
-Mariner = ' '
-MidnightBSD = ' '
-Mint = ' '
-NetBSD = ' '
-NixOS = ' '
-OpenBSD = '󰈺 '
-openSUSE = ' '
-OracleLinux = '󰌷 '
-Pop = ' '
-Raspbian = ' '
-Redhat = ' '
-RedHatEnterprise = ' '
-Redox = '󰀘 '
-Solus = '󰠳 '
-SUSE = ' '
-Ubuntu = ' '
-Unknown = ' '
-Windows = '󰍲 '
+Alpaquita = " "
+Alpine = " "
+Amazon = " "
+Android = " "
+Arch = " "
+Artix = " "
+CentOS = " "
+Debian = " "
+DragonFly = " "
+Emscripten = " "
+EndeavourOS = " "
+Fedora = " "
+FreeBSD = " "
+Garuda = "󰛓 "
+Gentoo = " "
+HardenedBSD = "󰞌 "
+Illumos = "󰈸 "
+Linux = " "
+Mabox = " "
+Macos = " "
+Manjaro = " "
+Mariner = " "
+MidnightBSD = " "
+Mint = " "
+NetBSD = " "
+NixOS = " "
+OpenBSD = "󰈺 "
+openSUSE = " "
+OracleLinux = "󰌷 "
+Pop = " "
+Raspbian = " "
+Redhat = " "
+RedHatEnterprise = " "
+Redox = "󰀘 "
+Solus = "󰠳 "
+SUSE = " "
+Ubuntu = " "
+Unknown = " "
+Windows = "󰍲 "
 
 [php]
-symbol = ' '
+symbol = " "
 
 [python]
-symbol = ' '
+symbol = " "
 
 [ruby]
-symbol = ' '
+symbol = " "
 
 [rust]
-symbol = ' '
+symbol = " "
 
 [shell]
 disabled = false
-format = '$indicator'
+format = "$indicator"
 bash_indicator = '\$'
-zsh_indicator = '%'
+zsh_indicator = "%"
 
 [shlvl]
 disabled = false
@@ -161,21 +162,21 @@ fi
 '''
 disabled = true
 format = "$output"
-shell = ['bash']
-when = ':'
+shell = ["bash"]
+when = ":"
 
 [palettes.default]
-arrow1 = '#00ff9f'
-arrow2 = '#00b8ff'
-arrow3 = '#ffd700'
-black = '#090c0c'
-blue = '#001eff'
-cyan = '#00b8ff'
-git = '#e45a38'
-green = '#00ff9f'
-red = '#ff4040'
-white = '#ffffff'
-yellow = '#ffd34d'
+arrow1 = "#00ff9f"
+arrow2 = "#00b8ff"
+arrow3 = "#ffd700"
+black = "#090c0c"
+blue = "#001eff"
+cyan = "#00b8ff"
+git = "#e45a38"
+green = "#00ff9f"
+red = "#ff4040"
+white = "#ffffff"
+yellow = "#ffd34d"
 
 ### Nerd Font
 #   \ue0b0     nf-pl-left_hard_divider
