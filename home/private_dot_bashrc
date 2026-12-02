@@ -154,17 +154,14 @@ export LESSHISTFILE='-'
 # go-runewidth 系ツールで曖昧幅文字を半角として扱う.
 export RUNEWIDTH_EASTASIAN=0
 
-# fzf
-export FZF_DEFAULT_OPTS="--cycle --multi --with-shell='bash -c'
+# fzf (v0.23 までのオプション).
+export FZF_DEFAULT_OPTS="--cycle --multi
     --bind='ctrl-d:half-page-down,ctrl-u:half-page-up'
-    --bind='ctrl-n:down-match,ctrl-p:up-match'
     --bind='ctrl-o:execute-silent(test \$DOTS_OS = Darwin && open {} || xdg-open {})'
     --bind='ctrl-r:toggle-sort'
     --bind='ctrl-t:toggle-preview'
-    --bind='ctrl-/:toggle-wrap-word,alt-/:toggle-preview-wrap-word'
     --bind='alt-d:preview-half-page-down,alt-u:preview-half-page-up'
-    --bind='alt-n:next-history,alt-p:prev-history'
-    --bind='alt-r:toggle-raw'
+    --bind='alt-n:next-history,alt-p:previous-history'
 "
 
 export DOTS_ISHELL="$BASH"
@@ -251,7 +248,24 @@ PS1="$PS1
 # ====================================================================
 # Integrations
 # ====================================================================
-command -v fzf  >/dev/null && eval "$(fzf --bash)"
+# fzf v0.48 以降なら履歴検索や補完のシェル統合を読み込む.
+if command -v fzf >/dev/null; then
+    # fzf v0.48..latest の新しめのオプション.
+    __dots_fzf_newer_opts="$FZF_DEFAULT_OPTS --with-shell='bash -c'
+    --bind='ctrl-n:down-match,ctrl-p:up-match'
+    --bind='ctrl-/:toggle-wrap-word,alt-/:toggle-preview-wrap-word'
+    --bind='alt-r:toggle-raw'
+"
+    # fzf 自身のオプション検証を利用し, 新しめのオプションを使えるか試して読み込む.
+    if __dots_fzf_init=$(FZF_DEFAULT_OPTS="$__dots_fzf_newer_opts" fzf --bash 2>/dev/null); then
+        FZF_DEFAULT_OPTS="$__dots_fzf_newer_opts"
+        eval "$__dots_fzf_init"
+    elif __dots_fzf_init=$(fzf --bash 2>/dev/null); then
+        eval "$__dots_fzf_init"
+    fi
+    unset __dots_fzf_newer_opts __dots_fzf_init
+fi
+
 command -v mise >/dev/null && eval "$(mise activate bash)"
 
 # ====================================================================
