@@ -1,0 +1,156 @@
+#:schema https://yazi-rs.github.io/schemas/keymap.json
+
+# Neovim, fzf とのキーバインドにできるだけ統一感を持たせる.
+
+[[mgr.prepend_keymap]]
+on = "D"
+run = "noop"
+desc = "Disable permanent deletion"
+
+[[mgr.prepend_keymap]]
+on = "H"
+run = "arrow 0vp"
+desc = "Move cursor to the top of the viewport"
+
+[[mgr.prepend_keymap]]
+on = "K"
+run = "spot"
+desc = "Spot hovered file"
+
+[[mgr.prepend_keymap]]
+on = "L"
+run = "arrow 100vp"
+desc = "Move cursor to the bottom of the viewport"
+
+[[mgr.prepend_keymap]]
+on = "M"
+run = "arrow 50vp"
+desc = "Move cursor to the middle of the viewport"
+
+[[mgr.prepend_keymap]]
+on = "T"
+run = "plugin toggle-pane max-preview"
+desc = "Maximize or restore the preview pane"
+
+[[mgr.prepend_keymap]]
+on = "<Enter>"
+run = "plugin smart-enter"
+desc = "Enter hovered directory or open selected files"
+
+[[mgr.prepend_keymap]]
+on = "<Tab>"
+run = ["toggle", "arrow next"]
+desc = "Toggle selection and move down"
+
+[[mgr.prepend_keymap]]
+on = "<S-Tab>"
+run = ["toggle", "arrow prev"]
+desc = "Toggle selection and move up"
+
+[[mgr.prepend_keymap]]
+on = "<C-i>"
+run = "forward"
+desc = "Go forward in directory history"
+
+[[mgr.prepend_keymap]]
+on = "<C-n>"
+run = "arrow next"
+desc = "Move to the next file"
+
+[[mgr.prepend_keymap]]
+on = "<C-o>"
+run = "back"
+desc = "Go back in directory history"
+
+[[mgr.prepend_keymap]]
+on = "<C-p>"
+run = "arrow prev"
+desc = "Move to the previous file"
+
+[[mgr.prepend_keymap]]
+on = "<C-t>"
+run = "plugin toggle-pane min-preview"
+desc = "Toggle the preview pane"
+
+[[mgr.prepend_keymap]]
+on = "<C-y>"
+run = "quit"
+desc = "Quit the process"
+
+# Zsh ではシェル関数の実行中にサスペンドすると fork が発生し,
+# 再開後の処理がサブシェルで実行される.
+# cd や LBUFFER の変更が親シェルに反映されなくなるため, 無効化する.
+[[mgr.prepend_keymap]]
+on = "<C-z>"
+run = """lua "if not os.getenv('ZSH_WIDGET_YAZI') then ya.emit('suspend', {}) end" """
+desc = "Suspend unless launched from the Zsh widget"
+
+[[mgr.prepend_keymap]]
+on = "<A-d>"
+run = "seek +5"
+desc = "Scroll down 5 units in the preview"
+
+[[mgr.prepend_keymap]]
+on = "<A-u>"
+run = "seek -5"
+desc = "Scroll up 5 units in the preview"
+
+[[tasks.prepend_keymap]]
+on = "q"
+run = "close"
+desc = "Close the task manager"
+
+[[tasks.prepend_keymap]]
+on = "<C-n>"
+run = "arrow next"
+desc = "Move to the next task"
+
+[[tasks.prepend_keymap]]
+on = "<C-p>"
+run = "arrow prev"
+desc = "Move to the previous task"
+
+[[spot.prepend_keymap]]
+on = "q"
+run = "close"
+desc = "Close the spotter"
+
+[[spot.prepend_keymap]]
+on = "K"
+run = "close"
+desc = "Close the spotter"
+
+[[spot.prepend_keymap]]
+on = "<C-d>"
+run = "arrow +50%"
+desc = "Move down half a page"
+
+[[spot.prepend_keymap]]
+on = "<C-n>"
+run = "arrow next"
+desc = "Move to the next line"
+
+[[spot.prepend_keymap]]
+on = "<C-p>"
+run = "arrow prev"
+desc = "Move to the previous line"
+
+[[spot.prepend_keymap]]
+on = "<C-u>"
+run = "arrow -50%"
+desc = "Move up half a page"
+
+[[pick.prepend_keymap]]
+on = "q"
+run = "close"
+desc = "Cancel the selection"
+
+[[pick.prepend_keymap]]
+on = "<C-n>"
+run = "arrow next"
+desc = "Move to the next option"
+
+[[pick.prepend_keymap]]
+on = "<C-p>"
+run = "arrow prev"
+desc = "Move to the previous option"

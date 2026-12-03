@@ -1,0 +1,11 @@
+#!/bin/sh
+
+# package.toml checksum: {{ include "private_dot_config/yazi/package.toml" | sha256sum }}
+
+set -eu
+
+command -v ya >/dev/null 2>&1 || exit 1
+
+ya pkg install
+
+# vi: set ft=sh:
