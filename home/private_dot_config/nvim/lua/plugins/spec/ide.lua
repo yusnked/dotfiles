@@ -38,6 +38,7 @@ return {
             library = {
                 { path = 'snacks.nvim', words = { 'Snacks' } },
             },
+            enabled = function(root_dir) return vim.fs.basename(root_dir) == 'nvim' end,
         },
         init = function(plugin)
             vim.api.nvim_create_autocmd('User', {
