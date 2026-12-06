@@ -1,14 +1,31 @@
 emulate -L zsh
 
+local -i has_input=0
+[[ $BUFFER == *[^[:space:]]* ]] && has_input=1
+
+# 多重起動を防止する.
+if [[ -v ZSH_WIDGET_YAZI ]]; then
+    if (( has_input )); then
+        zle -I
+        print -u2 'Picker mode is unavailable inside Yazi.'
+        return 1
+    fi
+
+    # 直接 exit すると zshexit が実行されない場合があるため ZLE で exit を実行する.
+    BUFFER='exit'
+    zle .accept-line
+    return
+fi
+
 (( $+commands[yazi] )) || return 127
 
 local tmp
 tmp="$(mktemp -t "yazi-tmp.XXXXXX")" || return
 
-local -x ZSH_WIDGET_YAZI=1
-
 {
-    if (( ${#${BUFFER// /}} == 0 )); then
+    local -x ZSH_WIDGET_YAZI=1
+
+    if (( ! has_input )); then
         command yazi --cwd-file="$tmp" </dev/tty
 
         local cwd
