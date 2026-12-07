@@ -14,6 +14,12 @@ else
 fi
 __dots_zcompile_paths+=("$ZDOTDIR/.zshrc")
 
+if [[ -n ${YAZI_ID-} ]]; then
+    __dots_zcompile_paths+=("$ZDOTDIR/rc/integration-yazi.zsh")
+    # 起動引数をそのまま参照するため, source 関数を経由しない.
+    builtin source "$ZDOTDIR/rc/integration-yazi.zsh"
+fi
+
 source "$ZDOTDIR/rc/env.zsh"
 source "$ZDOTDIR/rc/options.zsh"
 source "$ZDOTDIR/rc/completion.zsh"

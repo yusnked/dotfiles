@@ -4,7 +4,7 @@ local -i has_input=0
 [[ $BUFFER == *[^[:space:]]* ]] && has_input=1
 
 # 多重起動を防止する.
-if [[ -v ZSH_WIDGET_YAZI ]]; then
+if [[ -v ZSH_WIDGET_YAZI || -n ${YAZI_ID-} ]]; then
     if (( has_input )); then
         zle -I
         print -u2 'Picker mode is unavailable inside Yazi.'

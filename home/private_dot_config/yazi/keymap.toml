@@ -33,6 +33,11 @@ run = "plugin toggle-pane max-preview"
 desc = "Maximize or restore the preview pane"
 
 [[mgr.prepend_keymap]]
+on = "!"
+run = "plugin zsh"
+desc = "Open Zsh in Yazi"
+
+[[mgr.prepend_keymap]]
 on = "<Enter>"
 run = "plugin smart-enter"
 desc = "Enter hovered directory or open selected files"
