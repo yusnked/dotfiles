@@ -1,6 +1,25 @@
 # ====================================================================
-# bashrc (bash v3.2+)
+# bashrc (bash v3.2~)
 # ====================================================================
+
+# path-add の __value から重複パスを除去する.
+__path_add_remove_duplicates() {
+    # nocasematch が設定されていれば一時的に無効にする.
+    if shopt -q nocasematch; then
+        shopt -u nocasematch
+        # 第 2 引数に復元フラグをセットする.
+        set -- "$1" restore
+    fi
+    # nocasematch が有効だと, 大小文字の異なるパスに対して
+    # Bash 3.2~4.3 では無限ループが発生する可能性があり,
+    # Bash 4.4~ では意図しないパスまで削除されるため無効にする必要がある.
+    while [[ $__value == *":$1:"* ]]; do
+        __value=${__value//":$1:"/:}
+    done
+    if [ "${2-}" = restore ]; then
+        shopt -s nocasematch
+    fi
+}
 
 path-add() {
     if (( $# == 0 )); then
@@ -19,20 +38,20 @@ EOF
         return 0
     fi
 
-    # --target との名前衝突を避けるため, ローカル変数に __ を前置.
+    # --target との名前衝突を避けやすくするため, ローカル変数に __ を前置.
     local __check_exists=1 __method=prepend __target=PATH
     local __path __value __parse_options=1
 
     while (( $# )); do
         if (( __parse_options )); then
             case $1 in
-                -e|--check-exists)
-                    __check_exists=1
-                    shift
-                    continue
-                    ;;
-                -E|--no-check-exists)
-                    __check_exists=0
+                -e|-E|--check-exists|--no-check-exists)
+                    # ショートオプションは nocasematch の影響を受けない [ ] で比較する.
+                    if [ "$1" = -E ] || [[ $1 == --no-check-exists ]]; then
+                        __check_exists=0
+                    else
+                        __check_exists=1
+                    fi
                     shift
                     continue
                     ;;
@@ -72,17 +91,19 @@ EOF
         [[ -z $__path || $__path == *:* ]] && continue
         (( __check_exists )) && [[ ! -d $__path ]] && continue
 
-        # 追加対象のパスが既に登録されていれば, すべて削除してから追加.
-        __value=":${!__target-}:"
-        while [[ $__value == *":$__path:"* ]]; do
-            __value=${__value//":$__path:"/:}
-        done
-        __value=${__value#:}
-        __value=${__value%:}
+        # 重複検索用に両端に : をつける. target が空なら : 1つのみを代入する.
+        __value=${!__target-}
+        __value=":${__value:+$__value:}"
 
+        # nocasematch 有効時でも, 不一致なら重複はない.
+        if [[ $__value == *":$__path:"* ]]; then
+            __path_add_remove_duplicates "$__path"
+        fi
+
+        # 空エントリを保持するため, 追加する方と逆側の端の : だけ削除する.
         case $__method in
-            prepend) __value="$__path${__value:+:$__value}" ;;
-            append)  __value="${__value:+$__value:}$__path" ;;
+            prepend) __value="$__path${__value%:}" ;;
+            append)  __value="${__value#:}$__path" ;;
         esac
 
         printf -v "$__target" '%s' "$__value"
