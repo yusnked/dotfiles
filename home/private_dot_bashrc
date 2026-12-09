@@ -147,7 +147,13 @@ export DOTS_OS="${DOTS_OS:-$(uname -s)}"
 case $- in *i*) ;; *) return ;; esac
 
 # Ghostty シェル統合 (できるだけ先頭で読み込む).
-[[ -n "$GHOSTTY_RESOURCES_DIR" ]] && source "$GHOSTTY_RESOURCES_DIR/shell-integration/bash/ghostty.bash"
+if [[ -n "${GHOSTTY_RESOURCES_DIR-}" && -z "${__dots_ghostty_loaded-}" ]]; then
+    __dots_ghostty_integration="$GHOSTTY_RESOURCES_DIR/shell-integration/bash/ghostty.bash"
+    if [[ -r "$__dots_ghostty_integration" ]] && builtin source "$__dots_ghostty_integration"; then
+        __dots_ghostty_loaded=1
+    fi
+    unset __dots_ghostty_integration
+fi
 
 # ====================================================================
 # Interactive Environment
