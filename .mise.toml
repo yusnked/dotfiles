@@ -1,0 +1,21 @@
+[settings]
+lockfile = true
+
+[tools]
+stylua = "2"
+
+[tasks.format]
+description = "Format all files"
+depends = ["format:*"]
+
+[tasks."format:lua"]
+description = "Format Lua files"
+run = "stylua ."
+
+[tasks.check]
+description = "Run all checks"
+depends = ["check:*"]
+
+[tasks."check:lua"]
+description = "Check Lua files"
+run = "stylua --check ."

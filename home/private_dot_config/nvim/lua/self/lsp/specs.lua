@@ -8,6 +8,9 @@
 return {
     lua_ls = {
         filetypes = { 'lua' },
+    },
+    stylua = {
+        filetypes = { 'lua' },
         features = {
             format_on_write = true,
         },
