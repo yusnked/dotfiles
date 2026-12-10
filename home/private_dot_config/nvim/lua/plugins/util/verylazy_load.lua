@@ -40,9 +40,11 @@ function M._run_task(task)
 
     local ok, ret = pcall(task.cb, load)
     if not ok then
-        vim.schedule(function()
-            vim.notify(('verylazy_load cb failed for %s: %s'):format(task.plugin, ret), vim.log.levels.ERROR)
-        end)
+        vim.schedule(
+            function()
+                vim.notify(('verylazy_load cb failed for %s: %s'):format(task.plugin, ret), vim.log.levels.ERROR)
+            end
+        )
         return
     end
 

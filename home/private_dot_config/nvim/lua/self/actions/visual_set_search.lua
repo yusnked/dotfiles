@@ -80,11 +80,7 @@ return function(dir)
 
     -- Visual mode 中なら Normal mode に戻る.
     if current_mode == 'v' or current_mode == 'V' or current_mode == VISUAL_BLOCK then
-        vim.api.nvim_feedkeys(
-            vim.api.nvim_replace_termcodes('<Esc>', true, false, true),
-            'nx',
-            false
-        )
+        vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('<Esc>', true, false, true), 'nx', false)
     end
 
     -- 選択範囲の見た目上の先頭へカーソル移動.

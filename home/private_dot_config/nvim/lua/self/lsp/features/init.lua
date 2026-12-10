@@ -61,9 +61,7 @@ end, {
         end
 
         -- 入力位置の単語で始まる候補だけを返す.
-        return vim.iter(candidates)
-            :filter(function(candidate) return vim.startswith(candidate, arg_lead) end)
-            :totable()
+        return vim.iter(candidates):filter(function(candidate) return vim.startswith(candidate, arg_lead) end):totable()
     end,
     desc = 'Control LSP features',
 })

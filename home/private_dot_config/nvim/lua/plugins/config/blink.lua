@@ -5,11 +5,11 @@ local M = {}
 ---@return integer[]
 local function get_listed_normal_bufs()
     return vim.iter(vim.api.nvim_list_bufs())
-        :filter(function(buf)
-            return vim.api.nvim_buf_is_loaded(buf)
-                and vim.bo[buf].buftype == ''
-                and vim.bo[buf].buflisted
-        end)
+        :filter(
+            function(buf)
+                return vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].buftype == '' and vim.bo[buf].buflisted
+            end
+        )
         :totable()
 end
 

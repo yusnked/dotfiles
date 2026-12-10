@@ -29,9 +29,7 @@ local done_filetypes = {}
 ---@param filetype string
 ---@return boolean
 function M.should_enable(buf, filetype)
-    if done_filetypes[filetype]
-        or not vim.api.nvim_buf_is_loaded(buf)
-        or vim.bo[buf].filetype ~= filetype then
+    if done_filetypes[filetype] or not vim.api.nvim_buf_is_loaded(buf) or vim.bo[buf].filetype ~= filetype then
         return false
     end
 

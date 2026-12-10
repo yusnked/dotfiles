@@ -96,7 +96,7 @@ local function run(cwd, payload)
     -- Yazi が端末の制御を取り戻せなくなる問題があった.
     -- これを防ぐため, ジョブ制御を有効にした親シェルを介して起動する.
     local child, err = Command('/bin/sh')
-        :arg {
+        :arg({
             '-c',
             [[
                 CDPATH= cd -- "$1" || exit
@@ -114,7 +114,7 @@ local function run(cwd, payload)
             ]],
             'zsh-in-yazi',
             cwd,
-        }
+        })
         :stdin(Command.PIPED)
         :stdout(Command.INHERIT)
         :stderr(Command.INHERIT)

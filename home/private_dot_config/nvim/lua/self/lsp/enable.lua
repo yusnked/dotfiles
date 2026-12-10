@@ -5,9 +5,7 @@ local helpers = require('self.lsp.helpers')
 ---@param lsp_names string[]
 local function enable(lsp_names)
     ---@type string[]
-    local to_enable = vim.iter(lsp_names)
-        :filter(function(name) return not vim.lsp.is_enabled(name) end)
-        :totable()
+    local to_enable = vim.iter(lsp_names):filter(function(name) return not vim.lsp.is_enabled(name) end):totable()
 
     if #to_enable > 0 then
         ---@class self.lsp.LspEnablePreData
@@ -46,9 +44,9 @@ local function needs_install(lsp_name, spec)
     elseif spec.cmd then
         executable = spec.cmd
     else
-        local msg = (
-            'LSP: %s\n\nCannot determine the executable from lspconfig.\nSet self.lsp.Spec.cmd'
-        ):format(lsp_name)
+        local msg = ('LSP: %s\n\nCannot determine the executable from lspconfig.\nSet self.lsp.Spec.cmd'):format(
+            lsp_name
+        )
         helpers.notify(msg, 'WARN')
 
         checked_lsp_names[lsp_name] = true

@@ -20,8 +20,10 @@ function M.enable(client, buf, augroup)
         buffer = buf,
         once = true,
         callback = function()
-            if not client:supports_method('textDocument/willSaveWaitUntil')
-                and client:supports_method('textDocument/formatting') then
+            if
+                not client:supports_method('textDocument/willSaveWaitUntil')
+                and client:supports_method('textDocument/formatting')
+            then
                 vim.api.nvim_create_autocmd('BufWritePre', {
                     group = augroup,
                     buffer = buf,

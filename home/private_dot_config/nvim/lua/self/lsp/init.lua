@@ -14,8 +14,7 @@ vim.api.nvim_create_autocmd('FileType', {
             local buf = initial_ctx.buf
             local filetype = initial_ctx.match
 
-            if ft_to_lsp_names[filetype]
-                and helpers.should_enable(buf, filetype) then
+            if ft_to_lsp_names[filetype] and helpers.should_enable(buf, filetype) then
                 enable.for_filetype(filetype, lsp_specs, ft_to_lsp_names)
             end
         end)

@@ -1,13 +1,17 @@
 -- --chooser-file オプション付きで起動された場合にマーカーを表示する.
 if rt.args.chooser_file then
-    Header:children_add(function()
-        return ui.Line {
-            ui.Span(th.indicator.padding.open):fg('yellow'),
-            ui.Span('PICKER'):fg('black'):bg('yellow'):bold(),
-            ui.Span(th.indicator.padding.close):fg('yellow'),
-            ' ',
-        }
-    end, 500, Header.LEFT)
+    Header:children_add(
+        function()
+            return ui.Line {
+                ui.Span(th.indicator.padding.open):fg('yellow'),
+                ui.Span('PICKER'):fg('black'):bg('yellow'):bold(),
+                ui.Span(th.indicator.padding.close):fg('yellow'),
+                ' ',
+            }
+        end,
+        500,
+        Header.LEFT
+    )
 end
 
 -- サイズと更新日時を表示する linemode.

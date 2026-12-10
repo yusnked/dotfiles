@@ -46,8 +46,12 @@ local disabled = false
 ---@return boolean success
 local function clone_lazy()
     local job = vim.system({
-        'git', 'clone', '--filter=blob:none', '--branch=stable',
-        lazyrepo, lazypath,
+        'git',
+        'clone',
+        '--filter=blob:none',
+        '--branch=stable',
+        lazyrepo,
+        lazypath,
     }, { text = true })
 
     local res = job:wait()

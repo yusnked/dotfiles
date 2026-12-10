@@ -41,16 +41,21 @@ local function install_package(lsp_name, mason_name)
 
     -- 非同期でインストールする.
     notify(('Installing: %s (lspconfig: %s)'):format(mason_name, lsp_name), 'INFO')
-    pkg:install({ version = version }, vim.schedule_wrap(function(success, result)
-        if not success then
-            notify(('Failed to install: %s (lspconfig: %s)\n\n%s'):format(mason_name, lsp_name, tostring(result)),
-                'ERROR')
-            return
-        end
+    pkg:install(
+        { version = version },
+        vim.schedule_wrap(function(success, result)
+            if not success then
+                notify(
+                    ('Failed to install: %s (lspconfig: %s)\n\n%s'):format(mason_name, lsp_name, tostring(result)),
+                    'ERROR'
+                )
+                return
+            end
 
-        notify(('Installed: %s (lspconfig: %s)'):format(mason_name, lsp_name), 'INFO')
-        vim.lsp.enable(lsp_name)
-    end))
+            notify(('Installed: %s (lspconfig: %s)'):format(mason_name, lsp_name), 'INFO')
+            vim.lsp.enable(lsp_name)
+        end)
+    )
 end
 
 ---@param lsp_names string[]

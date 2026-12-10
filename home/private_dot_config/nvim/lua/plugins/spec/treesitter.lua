@@ -36,12 +36,18 @@ return {
         end,
         config = function()
             local select = require('nvim-treesitter-textobjects.select')
-            vim.keymap.set({ 'x', 'o' }, 'im', function()
-                select.select_textobject('@function.inner', 'textobjects')
-            end, { desc = 'inner function' })
-            vim.keymap.set({ 'x', 'o' }, 'am', function()
-                select.select_textobject('@function.outer', 'textobjects')
-            end, { desc = 'function' })
+            vim.keymap.set(
+                { 'x', 'o' },
+                'im',
+                function() select.select_textobject('@function.inner', 'textobjects') end,
+                { desc = 'inner function' }
+            )
+            vim.keymap.set(
+                { 'x', 'o' },
+                'am',
+                function() select.select_textobject('@function.outer', 'textobjects') end,
+                { desc = 'function' }
+            )
         end,
     },
     {

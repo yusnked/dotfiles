@@ -17,11 +17,7 @@ local ns = vim.api.nvim_create_namespace('visual_line_insert')
 
 ---@param keys string
 local function feedkeys(keys)
-    vim.api.nvim_feedkeys(
-        vim.api.nvim_replace_termcodes(keys, true, false, true),
-        'n',
-        false
-    )
+    vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes(keys, true, false, true), 'n', false)
 end
 
 --- Linewise Visual で Blockwise Visual 相当の挿入を行う.
@@ -49,21 +45,8 @@ return function(key)
     local cursor = vim.api.nvim_win_get_cursor(0)
 
     -- 挿入による位置の変化を追跡する.
-    local anchor_mark = vim.api.nvim_buf_set_extmark(
-        buf,
-        ns,
-        v[2] - 1,
-        v[3] - 1,
-        { right_gravity = true }
-    )
-
-    local cursor_mark = vim.api.nvim_buf_set_extmark(
-        buf,
-        ns,
-        cursor[1] - 1,
-        cursor[2],
-        { right_gravity = true }
-    )
+    local anchor_mark = vim.api.nvim_buf_set_extmark(buf, ns, v[2] - 1, v[3] - 1, { right_gravity = true })
+    local cursor_mark = vim.api.nvim_buf_set_extmark(buf, ns, cursor[1] - 1, cursor[2], { right_gravity = true })
 
     -- 元の選択方向.
     local cursor_at_top = cursor[1] < v[2]
@@ -77,19 +60,8 @@ return function(key)
                     return
                 end
 
-                local anchor = vim.api.nvim_buf_get_extmark_by_id(
-                    buf,
-                    ns,
-                    anchor_mark,
-                    {}
-                )
-
-                local cur = vim.api.nvim_buf_get_extmark_by_id(
-                    buf,
-                    ns,
-                    cursor_mark,
-                    {}
-                )
+                local anchor = vim.api.nvim_buf_get_extmark_by_id(buf, ns, anchor_mark, {})
+                local cur = vim.api.nvim_buf_get_extmark_by_id(buf, ns, cursor_mark, {})
 
                 -- 以降の処理で失敗しても extmark を残さない.
                 vim.api.nvim_buf_del_extmark(buf, ns, anchor_mark)

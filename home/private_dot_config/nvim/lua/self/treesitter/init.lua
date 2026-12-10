@@ -75,9 +75,11 @@ local function start_ts_highlight(ctx, ts_specs, ft_to_ts_name)
     vim.bo[buf].syntax = ''
 
     vim.schedule(function()
-        if not vim.api.nvim_buf_is_loaded(buf)
+        if
+            not vim.api.nvim_buf_is_loaded(buf)
             or vim.b[buf].ts_generation ~= generation
-            or vim.bo[buf].filetype ~= filetype then
+            or vim.bo[buf].filetype ~= filetype
+        then
             -- filetype が異なる場合, 下手に復元せず後続 FileType イベントに任せる.
             return
         end

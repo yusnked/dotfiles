@@ -36,16 +36,21 @@ function M.on_attach(bufnr)
     map('n', '[C', function() gitsigns.nav_hunk('first') end, { desc = 'Go to first hunk' })
     map('n', ']C', function() gitsigns.nav_hunk('last') end, { desc = 'Go to last hunk' })
 
-
     -- Actions
     map('n', '<leader>hs', gitsigns.stage_hunk, { desc = 'Stage hunk' })
     map('n', '<leader>hr', gitsigns.reset_hunk, { desc = 'Reset hunk' })
-    map('x', '<leader>hs', function()
-        gitsigns.stage_hunk { vim.fn.line('.'), vim.fn.line('v') }
-    end, { desc = 'Stage hunk (visual)' })
-    map('x', '<leader>hr', function()
-        gitsigns.reset_hunk { vim.fn.line('.'), vim.fn.line('v') }
-    end, { desc = 'Reset hunk (visual)' })
+    map(
+        'x',
+        '<leader>hs',
+        function() gitsigns.stage_hunk { vim.fn.line('.'), vim.fn.line('v') } end,
+        { desc = 'Stage hunk (visual)' }
+    )
+    map(
+        'x',
+        '<leader>hr',
+        function() gitsigns.reset_hunk { vim.fn.line('.'), vim.fn.line('v') } end,
+        { desc = 'Reset hunk (visual)' }
+    )
     map('n', '<leader>hS', gitsigns.stage_buffer, { desc = 'Stage buffer' })
     map('n', '<leader>hR', gitsigns.reset_buffer, { desc = 'Reset buffer' })
 
@@ -60,13 +65,21 @@ function M.on_attach(bufnr)
     map('n', '<leader>h<C-q>', function() gitsigns.setqflist('attached') end, { desc = 'Hunks to qf (attached)' })
     map('n', '<leader>hl', gitsigns.setloclist, { desc = 'Hunks to loclist (current)' })
     map('n', '<leader>hL', function() gitsigns.setloclist(0, 'all') end, { desc = 'Hunks to loclist (repo)' })
-    map('n', '<leader>h<C-L>', function() gitsigns.setloclist(0, 'attached') end,
-        { desc = 'Hunks to loclist (attached)' })
+    map(
+        'n',
+        '<leader>h<C-L>',
+        function() gitsigns.setloclist(0, 'attached') end,
+        { desc = 'Hunks to loclist (attached)' }
+    )
 
     -- Blame
     map('n', '<leader>hb', function() gitsigns.blame_line { full = true } end, { desc = 'Blame line (floating)' })
-    map('n', '<leader>hB', focus_preview(gitsigns.blame_line, { { full = true } }),
-        { desc = 'Blame line and focus (floating)' })
+    map(
+        'n',
+        '<leader>hB',
+        focus_preview(gitsigns.blame_line, { { full = true } }),
+        { desc = 'Blame line and focus (floating)' }
+    )
 
     -- Text object
     map({ 'o', 'x' }, 'ih', gitsigns.select_hunk, { desc = 'inner hunk' })

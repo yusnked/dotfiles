@@ -36,7 +36,7 @@ opt.wrap = false
 opt.virtualedit = 'block' -- Visual blockで仮想空白を許可.
 
 opt.expandtab = true
-opt.tabstop = 8      -- Tab文字の表示幅. 互換性の為8固定推奨(らしい)
+opt.tabstop = 8 -- Tab文字の表示幅. 互換性の為8固定推奨(らしい)
 opt.shiftwidth = 4
 opt.softtabstop = -1 -- 負の数指定でshiftwidthの値を使用.
 
@@ -85,15 +85,15 @@ opt.pumblend = 10
 
 -- : cmdline, / search, @ input-line 履歴の保存件数は省略で &history.
 opt.shada = {
-    '!',      -- 大文字のみのグローバル変数を保存 (g:FOO_BAR)
-    "'1000",  -- 最近編集した最大 N ファイルについてマークを保存.
-    '<500',   -- N 行より長いレジスタを保存しない.
-    's50',    -- 内容が N KiB より大きい ShaDa 項目を保存しない.
-    'h',      -- ShaDa 読み込み時に 'hlsearch' の効果を復元しない.
+    '!', -- 大文字のみのグローバル変数を保存 (g:FOO_BAR)
+    "'1000", -- 最近編集した最大 N ファイルについてマークを保存.
+    '<500', -- N 行より長いレジスタを保存しない.
+    's50', -- 内容が N KiB より大きい ShaDa 項目を保存しない.
+    'h', -- ShaDa 読み込み時に 'hlsearch' の効果を復元しない.
     'r/tmp/', -- このパス以下のファイルについてマークを保存しない.
     'r/private/',
 }
-opt.undofile = true  -- 永続 Undo.
+opt.undofile = true -- 永続 Undo.
 
 opt.timeoutlen = 800 -- マッピングの待ち時間.
 opt.updatetime = 1000
