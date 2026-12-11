@@ -11,7 +11,8 @@ return {
         'mason-org/mason.nvim',
         cmd = { 'Mason' },
         init = function()
-            vim.env.PATH = vim.fn.stdpath('data') .. '/mason/bin:' .. vim.env.PATH
+            -- Mason はフォールバック的に利用するため PATH の末尾に追加する.
+            vim.env.PATH = vim.env.PATH .. ':' .. vim.fn.stdpath('data') .. '/mason/bin'
 
             vim.api.nvim_create_autocmd('User', {
                 group = vim.api.nvim_create_augroup('plugins.mason.install', {}),
