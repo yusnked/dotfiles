@@ -3,6 +3,9 @@
 ---@field cmd? string
 ---@field version? string
 ---@field features? self.lsp.Features
+--- 既存の config.on_attach を上書きせずに LspAttach で先に実行される.
+---@field on_attach? fun(client: vim.lsp.Client, buf: integer)
+---@field config? vim.lsp.Config
 
 ---@type table<string, self.lsp.Spec>
 return {

@@ -3,7 +3,8 @@ local M = {}
 local helpers = require('self.lsp.helpers')
 
 ---@param lsp_names string[]
-local function enable(lsp_names)
+---@param lsp_specs table<string, self.lsp.Spec>
+local function enable(lsp_names, lsp_specs)
     ---@type string[]
     local to_enable = vim.iter(lsp_names):filter(function(name) return not vim.lsp.is_enabled(name) end):totable()
 
@@ -19,6 +20,13 @@ local function enable(lsp_names)
                 lsp_names = to_enable,
             },
         })
+
+        for _, name in ipairs(to_enable) do
+            local config = lsp_specs[name].config
+            if config then
+                vim.lsp.config(name, config)
+            end
+        end
 
         vim.lsp.enable(to_enable)
     end
@@ -87,7 +95,7 @@ end
 function M.for_filetype(filetype, lsp_specs, ft_to_lsp_names)
     local lsp_names = ft_to_lsp_names[filetype]
 
-    enable(lsp_names)
+    enable(lsp_names, lsp_specs)
 
     request_install(lsp_names, lsp_specs)
 end

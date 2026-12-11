@@ -36,20 +36,10 @@ vim.api.nvim_create_autocmd('FileType', {
     end,
 })
 
-local config_loaded = false
-
 vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('self.lsp.attach', {}),
     callback = function(ctx)
-        if not config_loaded then
-            require('self.lsp.config')
-            config_loaded = true
-        end
-
-        local client = vim.lsp.get_client_by_id(ctx.data.client_id)
-        if client then
-            require('self.lsp.features').enable(client, ctx)
-        end
+        require('self.lsp.attach').run(ctx)
     end,
 })
 
