@@ -11,6 +11,11 @@ return {
         main = 'oil',
         ---@type oil.setupOpts
         opts = { win_options = { signcolumn = 'yes:2' } },
+        config = function(_, opts)
+            require('oil').setup(opts)
+            -- oil.nvim がロードされた後にロードする必要がある.
+            require('lazy').load { plugins = { 'oil-git-status.nvim' } }
+        end,
         init = function(plugin)
             vim.api.nvim_create_autocmd({ 'BufEnter' }, {
                 group = vim.api.nvim_create_augroup('plugins.oil.lazy_load', {}),
@@ -22,14 +27,15 @@ return {
                     local path = ctx.match
 
                     -- PERF: vim.uv.fs_stat(path).type == 'directory' より 約 2.5 倍速い. (v0.12.5)
-                    if vim.fn.isdirectory(path) == 1 then
-                        vim.schedule(function()
-                            require('oil').open(path)
-                            -- oil.nvim がロードされた後にロードする必要がある.
-                            require('lazy').load { plugins = { 'oil-git-status.nvim' } }
-                        end)
-                        return true
-                    end
+                    if vim.fn.isdirectory(path) ~= 1 then return end
+
+                    local win = vim.api.nvim_get_current_win()
+                    vim.schedule(function()
+                        if (vim.api.nvim_get_current_win() ~= win) or (vim.api.nvim_get_current_buf() ~= ctx.buf) then
+                            return
+                        end
+                        require('oil').open(path)
+                    end)
                 end,
                 desc = 'Lazy-load Oil when opening a directory',
             })

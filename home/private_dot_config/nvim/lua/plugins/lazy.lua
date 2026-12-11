@@ -21,6 +21,7 @@ local opts = {
     performance = {
         rtp = {
             disabled_plugins = {
+                'dir',
                 'gzip',
                 'netrwPlugin',
                 'shada',
