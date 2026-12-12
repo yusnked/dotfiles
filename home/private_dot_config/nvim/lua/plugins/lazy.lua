@@ -29,7 +29,7 @@ local opts = {
                 'tarPlugin',
                 'tohtml',
                 'tutor',
-                'zipPlugin',
+                'zip',
             },
         },
     },
