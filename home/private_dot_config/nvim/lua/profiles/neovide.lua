@@ -16,7 +16,7 @@ do -- IME 有効・無効を切り替える (IME ソース切り替えではな�
         vim_g.neovide_input_ime = ctx.event:match('Enter$') ~= nil
     end
 
-    local group = vim.api.nvim_create_augroup('profiles.neovide.input_ime', {})
+    local group = vim.api.nvim_create_augroup('profiles.neovide.input_ime')
     vim.api.nvim_create_autocmd({ 'InsertEnter', 'InsertLeave' }, {
         group = group,
         callback = set_ime,

@@ -51,7 +51,7 @@ function M.get_augroup(buf, client_id, client_name)
     end
 
     local group_name = ('self.lsp.buf:%d.%s:%d'):format(buf, client_name, client_id)
-    augroup_id = vim.api.nvim_create_augroup(group_name, {})
+    augroup_id = vim.api.nvim_create_augroup(group_name)
     augroups[buf][client_id] = augroup_id
 
     return augroup_id

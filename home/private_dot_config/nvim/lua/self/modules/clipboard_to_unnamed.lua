@@ -36,7 +36,7 @@ function M.setup()
 
     snapshot = getreg('+')
 
-    local group = vim.api.nvim_create_augroup(augroup_name, {})
+    local group = vim.api.nvim_create_augroup(augroup_name)
     vim.api.nvim_create_autocmd('FocusLost', {
         group = group,
         callback = update_snapshot,

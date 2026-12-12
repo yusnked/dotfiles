@@ -18,7 +18,7 @@ return {
         end,
         init = function(plugin)
             vim.api.nvim_create_autocmd({ 'BufEnter' }, {
-                group = vim.api.nvim_create_augroup('plugins.oil.lazy_load', {}),
+                group = vim.api.nvim_create_augroup('plugins.oil.lazy_load'),
                 pattern = '/*',
                 callback = function(ctx)
                     if package.loaded[plugin.main] then return true end

@@ -33,7 +33,7 @@ function M.setup(opts)
 
     M.cleanup()
 
-    local group = vim.api.nvim_create_augroup(augroup_name, {})
+    local group = vim.api.nvim_create_augroup(augroup_name)
     local is_scrolling = false
 
     if opts.scroll_debounce_ms ~= nil then

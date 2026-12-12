@@ -139,7 +139,7 @@ function M.config()
             local buf = finder.buf_id
 
             vim.api.nvim_create_autocmd('BufEnter', {
-                group = vim.api.nvim_create_augroup('plugins_fyler_quit_buf_' .. buf, {}),
+                group = vim.api.nvim_create_augroup('plugins_fyler_quit_buf_' .. buf),
                 buf = buf,
                 callback = function()
                     -- NOTE: EXTRACT get_normal_wins()

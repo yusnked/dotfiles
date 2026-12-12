@@ -2,7 +2,7 @@ local autocmd = vim.api.nvim_create_autocmd
 local nvim_create_augroup = vim.api.nvim_create_augroup
 ---@param name string
 local function augroup(name)
-    return nvim_create_augroup('self.config.autocmds.' .. name, {})
+    return nvim_create_augroup('self.config.autocmds.' .. name)
 end
 
 -- 複数ファイルを引数に渡して起動した場合でも,

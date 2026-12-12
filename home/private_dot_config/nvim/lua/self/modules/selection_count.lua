@@ -159,7 +159,7 @@ function M.setup(opts)
 
     poller = poll(function() update_count(opts) end, 200)
 
-    local group = vim.api.nvim_create_augroup(augroup_name, {})
+    local group = vim.api.nvim_create_augroup(augroup_name)
 
     vim.api.nvim_create_autocmd('ModeChanged', {
         group = group,

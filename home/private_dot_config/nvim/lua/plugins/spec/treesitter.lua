@@ -10,7 +10,7 @@ return {
         build = ':TSUpdate',
         init = function()
             vim.api.nvim_create_autocmd('User', {
-                group = vim.api.nvim_create_augroup('plugins.nvim-treesitter.enable_indent', {}),
+                group = vim.api.nvim_create_augroup('plugins.nvim-treesitter.enable_indent'),
                 pattern = 'TreesitterAttach',
                 callback = function(ctx)
                     ---@type self.treesitter.TreesitterAttachData

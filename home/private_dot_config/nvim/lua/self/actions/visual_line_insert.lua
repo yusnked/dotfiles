@@ -60,8 +60,8 @@ return function(key)
                     return
                 end
 
-                local anchor = vim.api.nvim_buf_get_extmark_by_id(buf, ns, anchor_mark, {})
-                local cur = vim.api.nvim_buf_get_extmark_by_id(buf, ns, cursor_mark, {})
+                local anchor = vim.api.nvim_buf_get_extmark_by_id(buf, ns, anchor_mark)
+                local cur = vim.api.nvim_buf_get_extmark_by_id(buf, ns, cursor_mark)
 
                 -- 以降の処理で失敗しても extmark を残さない.
                 vim.api.nvim_buf_del_extmark(buf, ns, anchor_mark)

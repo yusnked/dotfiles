@@ -3,7 +3,7 @@ local M = {}
 M._vltasks = M._vltasks or {}
 M._verylazy_hooked = M._verylazy_hooked or false
 
-local augroup = vim.api.nvim_create_augroup('plugins_util_verylazy_load_schedule', { clear = true })
+local augroup = vim.api.nvim_create_augroup('plugins_util_verylazy_load_schedule')
 
 local function ensure_verylazy_runner()
     if M._verylazy_hooked then

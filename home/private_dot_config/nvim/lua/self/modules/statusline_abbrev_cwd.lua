@@ -99,7 +99,7 @@ function M.setup(opts)
 
     -- TODO: WinEnter -> BufEnter (bcd)
     vim.api.nvim_create_autocmd({ 'WinEnter', 'DirChanged', 'VimResized' }, {
-        group = vim.api.nvim_create_augroup(augroup_name, {}),
+        group = vim.api.nvim_create_augroup(augroup_name),
         callback = function()
             update_abbrev_cwd(opts)
         end,

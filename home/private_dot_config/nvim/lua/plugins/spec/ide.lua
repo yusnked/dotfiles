@@ -15,7 +15,7 @@ return {
             vim.env.PATH = vim.env.PATH .. ':' .. vim.fn.stdpath('data') .. '/mason/bin'
 
             vim.api.nvim_create_autocmd('User', {
-                group = vim.api.nvim_create_augroup('plugins.mason.install', {}),
+                group = vim.api.nvim_create_augroup('plugins.mason.install'),
                 pattern = 'LspRequestInstall',
                 callback = function(ctx)
                     ---@type self.lsp.LspRequestInstallData
@@ -43,7 +43,7 @@ return {
         },
         init = function(plugin)
             vim.api.nvim_create_autocmd('User', {
-                group = vim.api.nvim_create_augroup('plugins.lazydev.load', {}),
+                group = vim.api.nvim_create_augroup('plugins.lazydev.load'),
                 pattern = 'LspEnablePre',
                 callback = function(ctx)
                     ---@type self.lsp.LspEnablePreData

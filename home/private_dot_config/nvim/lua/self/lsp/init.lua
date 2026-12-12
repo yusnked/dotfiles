@@ -1,4 +1,4 @@
-local enable_augroup = vim.api.nvim_create_augroup('self.lsp.enable', {})
+local enable_augroup = vim.api.nvim_create_augroup('self.lsp.enable')
 
 vim.api.nvim_create_autocmd('FileType', {
     group = enable_augroup,
@@ -37,14 +37,14 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 
 vim.api.nvim_create_autocmd('LspAttach', {
-    group = vim.api.nvim_create_augroup('self.lsp.attach', {}),
+    group = vim.api.nvim_create_augroup('self.lsp.attach'),
     callback = function(ctx)
         require('self.lsp.attach').run(ctx)
     end,
 })
 
 vim.api.nvim_create_autocmd('LspDetach', {
-    group = vim.api.nvim_create_augroup('self.lsp.detach', {}),
+    group = vim.api.nvim_create_augroup('self.lsp.detach'),
     callback = function(ctx)
         -- バッファを削除したり lsp stop や restart したときに LspDetach が発生してるので,
         -- autocmd 重複登録の心配はなさそう.

@@ -118,7 +118,7 @@ end
 
 vim.opt.runtimepath:prepend(install_dir)
 
-local group = vim.api.nvim_create_augroup('self.treesitter.start', {})
+local group = vim.api.nvim_create_augroup('self.treesitter.start')
 vim.api.nvim_create_autocmd('FileType', {
     group = group,
     once = true,
