@@ -59,16 +59,17 @@ return {
         'Wansmer/treesj',
         keys = keydesc.lazy { { 'J', desc = 'TreeSJ toggle; fallback to native J' } },
         config = function()
-            local function treesj_or_native_J()
-                local bufnr = vim.api.nvim_get_current_buf()
-                local parser = vim.treesitter.get_parser(bufnr)
-                if not parser then
+            -- treesj の対応言語テーブル.
+            local presets = require('treesj.langs').presets
+
+            keydesc.set('n', 'J', function()
+                local parser = vim.treesitter.get_parser()
+                if parser and presets[parser:lang()] then
+                    require('treesj').toggle()
+                else
                     vim.cmd(('normal! %dJ'):format(vim.v.count1))
-                    return
                 end
-                require('treesj').toggle()
-            end
-            keydesc.set('n', 'J', treesj_or_native_J, { silent = true })
+            end)
         end,
     },
 }
