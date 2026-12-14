@@ -1,6 +1,10 @@
 ---@class self.lsp.Spec
+--- vim.lsp.enable を実行するファイルタイプ.
 ---@field filetypes string[]
+--- LSP の実行ファイル名. config.cmd が関数の場合に指定する必要がある.
 ---@field cmd? string
+--- フォールバックでインストールする際に要求するバージョン.
+--- 既に環境にインストールされている場合は効果が無い.
 ---@field version? string
 ---@field features? self.lsp.Features
 --- 既存の config.on_attach を上書きせずに LspAttach で先に実行される.

@@ -1,4 +1,7 @@
----@module 'lazy'
+-- require('lazy')
+-- require('mason')
+-- require('lazydev')
+
 ---@type LazySpec[]
 return {
     {
@@ -26,14 +29,12 @@ return {
                 desc = 'Install requested LSP packages with Mason',
             })
         end,
-        ---@module 'mason'
         ---@type MasonSettings
         opts = { PATH = 'skip' },
     },
     {
         'folke/lazydev.nvim',
         main = 'lazydev',
-        ---@module 'lazydev'
         ---@type lazydev.Config
         opts = {
             library = {

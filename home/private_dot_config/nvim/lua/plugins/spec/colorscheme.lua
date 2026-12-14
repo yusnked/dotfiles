@@ -1,11 +1,12 @@
----@module 'lazy'
+-- require('lazy')
+-- require('tokyonight')
+
 ---@type LazySpec[]
 return {
     {
         'folke/tokyonight.nvim',
         lazy = false,
         priority = 1000,
-        ---@module 'tokyonight'
         ---@type tokyonight.Config
         opts = {
             style = 'night',

@@ -1,11 +1,13 @@
+-- require('lazy')
+
 local schedule = require('plugins.util.verylazy_load').schedule
 
+---@return boolean
 local function is_real_file()
     if vim.bo.buftype ~= '' then return false end
     return vim.api.nvim_buf_get_name(0) ~= ''
 end
 
----@module 'lazy'
 ---@type LazySpec[]
 return {
     {

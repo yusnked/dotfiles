@@ -1,3 +1,5 @@
+-- require('lazy')
+
 local vim_g = vim.g
 
 vim_g.neovide_padding_bottom = 10
@@ -28,7 +30,6 @@ do -- IME 有効・無効を切り替える (IME ソース切り替えではな�
     })
 end
 
----@module 'lazy'
 require('plugins.lazy').add_specs {
     -- IME のプレエディット入力に対応させる.
     {

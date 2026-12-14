@@ -1,6 +1,7 @@
+-- require('lazy')
+
 local pack_dir = vim.env.VIMRUNTIME .. '/pack/dist/opt/'
 
----@module 'lazy'
 ---@type LazySpec[]
 return {
     {

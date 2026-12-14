@@ -1,4 +1,6 @@
----@module 'lazy'
+-- require('lazy')
+-- require('snacks')
+
 ---@type LazySpec[]
 return {
     {

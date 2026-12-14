@@ -1,6 +1,8 @@
+-- require('lazy')
+-- require('flash')
+
 local keydesc = require('plugins.util.keydesc')
 
----@module 'lazy'
 ---@type LazySpec[]
 return {
     {
@@ -61,7 +63,6 @@ return {
             }
         end,
         main = 'flash',
-        ---@module 'flash'
         ---@type Flash.Config
         opts = {
             modes = { char = { enabled = false } },

@@ -1,6 +1,7 @@
+-- require('lazy')
+
 local keydesc = require('plugins.util.keydesc')
 
----@module 'lazy'
 ---@type LazySpec[]
 return {
     {

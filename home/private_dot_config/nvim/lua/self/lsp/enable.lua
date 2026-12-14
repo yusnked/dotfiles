@@ -6,7 +6,12 @@ local helpers = require('self.lsp.helpers')
 ---@param lsp_specs table<string, self.lsp.Spec>
 local function enable(lsp_names, lsp_specs)
     ---@type string[]
-    local to_enable = vim.iter(lsp_names):filter(function(name) return not vim.lsp.is_enabled(name) end):totable()
+    local to_enable = vim.iter(lsp_names)
+        :filter(
+            ---@param name string
+            function(name) return not vim.lsp.is_enabled(name) end
+        )
+        :totable()
 
     if #to_enable > 0 then
         ---@class self.lsp.LspEnablePreData
@@ -71,7 +76,10 @@ end
 local function request_install(lsp_names, lsp_specs)
     ---@type string[]
     local to_install = vim.iter(lsp_names)
-        :filter(function(name) return needs_install(name, lsp_specs[name]) end)
+        :filter(
+            ---@param name string
+            function(name) return needs_install(name, lsp_specs[name]) end
+        )
         :totable()
 
     if #to_install > 0 then

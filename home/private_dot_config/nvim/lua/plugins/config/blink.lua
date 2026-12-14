@@ -1,4 +1,4 @@
----@module 'blink.cmp'
+-- require('blink.cmp')
 
 local M = {}
 
@@ -6,6 +6,7 @@ local M = {}
 local function get_listed_normal_bufs()
     return vim.iter(vim.api.nvim_list_bufs())
         :filter(
+            ---@param buf integer
             function(buf)
                 return vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].buftype == '' and vim.bo[buf].buflisted
             end

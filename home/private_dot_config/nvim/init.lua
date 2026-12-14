@@ -4,13 +4,13 @@ require('self.config')
 
 -- root ならオプションを安全側に倒してこれ以降の設定を読み込まない.
 if require('self.env').is_root then
-    local opt = vim.opt
-    opt.secure = true
-    opt.modeline = false
-    opt.exrc = false
-    opt.swapfile = false
-    opt.undofile = false
-    opt.shadafile = 'NONE'
+    local vim_o = vim.o
+    vim_o.secure = true
+    vim_o.modeline = false
+    vim_o.exrc = false
+    vim_o.swapfile = false
+    vim_o.undofile = false
+    vim_o.shadafile = 'NONE'
     return
 end
 

@@ -144,7 +144,10 @@ function M.config()
                 callback = function()
                     -- NOTE: EXTRACT get_normal_wins()
                     local normal_wins = vim.iter(vim.api.nvim_tabpage_list_wins(0))
-                        :filter(function(win) return vim.api.nvim_win_get_config(win).relative == '' end)
+                        :filter(
+                            ---@param win integer
+                            function(win) return vim.api.nvim_win_get_config(win).relative == '' end
+                        )
                         :totable()
                     if #normal_wins ~= 1 then return end
 
