@@ -40,10 +40,12 @@ do
         end
     end, {
         nargs = '+',
-        ---@param arg_lead string 入力位置の単語.
-        ---@param cmdline string 入力位置を除くコマンドライン全体.
-        complete = function(arg_lead, cmdline)
-            local args = vim.split(cmdline, '%s+', { trimempty = true })
+        ---@param arg_lead string 補完対象の単語のカーソル位置までの部分.
+        ---@param cmdline string コマンドライン全体.
+        ---@param cursor_pos integer カーソルのバイト位置.
+        complete = function(arg_lead, cmdline, cursor_pos)
+            -- 補完対象の単語より前にある引数を取得する.
+            local args = vim.split(cmdline:sub(1, cursor_pos - #arg_lead), '%s+', { trimempty = true })
 
             local candidates
             if #args < 2 then
