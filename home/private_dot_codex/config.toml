@@ -1,4 +1,5 @@
 #:schema https://developers.openai.com/codex/config-schema.json
+#:tombi schema.strict = false
 
 # Approval
 approval_policy = "on-request"
@@ -53,7 +54,6 @@ default_app_access = "deny"
 # Browser Use
 [browser_use]
 allow_history_access = false
-disable_auto_review = true
 
 [browser_use.default_origin_policy]
 access = "deny"

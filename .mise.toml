@@ -4,6 +4,7 @@ lockfile = true
 [tools]
 lua-language-server = "3"
 stylua = "2"
+tombi = "1"
 
 [tasks.lint]
 description = "Lint all files"

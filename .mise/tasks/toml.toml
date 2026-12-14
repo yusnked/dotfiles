@@ -1,0 +1,12 @@
+["lint:toml"]
+description = "Lint TOML files"
+run = "tombi lint --error-on-warnings ."
+
+["format:toml"]
+description = "Format TOML files"
+run = "tombi format ."
+
+["check:toml"]
+description = "Check TOML files"
+depends = ["lint:toml"]
+run = "tombi format --check ."
