@@ -1,0 +1,13 @@
+{
+    "runtime.version": "LuaJIT",
+    "runtime.path": [
+        "lua/?.lua",
+        "lua/?/init.lua"
+    ],
+    "runtime.pathStrict": true,
+    "workspace.checkThirdParty": "Disable",
+    "workspace.library": [
+        "${env:VIMRUNTIME}",
+        "${env:HOME}/.local/share/nvim/lazy"
+    ]
+}

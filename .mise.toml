@@ -2,20 +2,17 @@
 lockfile = true
 
 [tools]
+lua-language-server = "3"
 stylua = "2"
+
+[tasks.lint]
+description = "Lint all files"
+depends = ["lint:*"]
 
 [tasks.format]
 description = "Format all files"
 depends = ["format:*"]
 
-[tasks."format:lua"]
-description = "Format Lua files"
-run = "stylua ."
-
 [tasks.check]
 description = "Run all checks"
 depends = ["check:*"]
-
-[tasks."check:lua"]
-description = "Check Lua files"
-run = "stylua --check ."

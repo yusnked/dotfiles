@@ -1,0 +1,27 @@
+["lint:lua"]
+description = "Lint Lua files"
+depends = ["lint:lua:*"]
+
+["lint:lua:nvim"]
+description = "Lint Neovim configuration"
+run = '''
+VIMRUNTIME="$(printf '%s\n' 'print(vim.env.VIMRUNTIME)' | nvim -l /dev/stdin)"
+export VIMRUNTIME
+
+lua-language-server \
+  --check=home/private_dot_config/nvim \
+  --configpath=.luarc-cli.json
+'''
+
+["lint:lua:yazi"]
+description = "Lint Yazi configuration"
+run = "lua-language-server --check=home/private_dot_config/yazi"
+
+["format:lua"]
+description = "Format Lua files"
+run = "stylua ."
+
+["check:lua"]
+description = "Check Lua files"
+depends = ["lint:lua:*"]
+run = "stylua --check ."
