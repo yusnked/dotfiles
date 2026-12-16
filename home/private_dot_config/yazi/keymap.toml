@@ -33,6 +33,11 @@ run = "plugin toggle-pane max-preview"
 desc = "Maximize or restore the preview pane"
 
 [[mgr.prepend_keymap]]
+on = ":"
+run = "plugin shell-block"
+desc = "Run a shell command (block until finishes)"
+
+[[mgr.prepend_keymap]]
 on = "!"
 run = "plugin zsh"
 desc = "Open Zsh in Yazi"

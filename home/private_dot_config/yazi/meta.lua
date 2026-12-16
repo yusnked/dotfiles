@@ -19,6 +19,7 @@
 ---@field indicator { padding: { open: string, close: string } }
 
 ---@class ya
+---@field exec fun(action: string, args: table<integer|string, Sendable>): Sendable
 ---@field percent_decode fun(str: string): string
 ---@field percent_encode fun(str: string): string
 ---@field readable_size fun(size: integer): string
