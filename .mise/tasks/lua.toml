@@ -5,7 +5,7 @@ depends = ["lint:lua:*"]
 ["lint:lua:nvim"]
 description = "Lint Neovim configuration"
 run = '''
-VIMRUNTIME="$(printf '%s\n' 'print(vim.env.VIMRUNTIME)' | nvim -l /dev/stdin)"
+VIMRUNTIME="$(printf '%s\n' 'print(vim.env.VIMRUNTIME)' | NVIM_LOG_FILE=/dev/null nvim -l /dev/stdin)"
 export VIMRUNTIME
 
 lua-language-server \
