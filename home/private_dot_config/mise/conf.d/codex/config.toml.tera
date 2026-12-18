@@ -1,0 +1,6 @@
+[desktop]
+projectlessWorkspaceRoot = "{{ env.HOME }}/dev/codex"
+
+[shell_environment_policy.set]
+PATH = "{{ env.HOME }}/.local/share/mise/shims:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+MISE_CACHE_DIR = "{{ env.HOME }}/Library/Caches/codex-mise"

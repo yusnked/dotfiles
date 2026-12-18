@@ -1,0 +1,13 @@
+[dotfiles."~/.codex/config.toml"]
+permissions = "0600"
+
+[dotfiles."~/.codex/config.toml/shared"]
+source = "config.toml"
+permissions = "0600"
+merge = true
+
+[dotfiles."~/.codex/config.toml/generated"]
+source = "config.toml.tera"
+permissions = "0600"
+merge = true
+template = "tera"

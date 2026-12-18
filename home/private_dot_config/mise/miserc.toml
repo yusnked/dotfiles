@@ -1,0 +1,4 @@
+#:schema https://raw.githubusercontent.com/jdx/mise/main/schema/miserc.json
+
+auto_env = true
+env_conf_d = true

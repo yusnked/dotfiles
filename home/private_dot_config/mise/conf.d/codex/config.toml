@@ -1,0 +1,124 @@
+#:schema https://developers.openai.com/codex/config-schema.json
+#:tombi schema.strict = false
+
+# codex/config.toml macOS only.
+
+# cli_auth_credentials_store = "keyring" は work でエラーが出る (26/12/18).
+
+allow_login_shell = false
+approvals_reviewer = "user"
+default_permissions = "work-local"
+web_search = "cached"
+
+[approval_policy.granular]
+sandbox_approval = true
+request_permissions = false
+rules = true
+mcp_elicitations = false
+skill_approval = false
+
+[permissions.work-local]
+description = "Restricted local development"
+extends = ":workspace"
+
+# Filesystem
+[permissions.work-local.filesystem]
+":root" = "deny"
+":minimal" = "read"
+":slash_tmp" = "deny"
+
+# Homebrew
+"/opt/homebrew" = "read"
+"/opt/homebrew/etc" = "deny"
+"/opt/homebrew/var" = "deny"
+
+# mise
+"~/.local/share/mise/.fake-asdf" = "read"
+"~/.local/share/mise/installs" = "read"
+"~/.local/share/mise/plugins" = "read"
+"~/.local/share/mise/shims" = "read"
+"~/.local/state/mise/ignored-configs" = "read"
+"~/.local/state/mise/trusted-configs" = "read"
+"~/Library/Caches/codex-mise" = "write"
+
+# Dotfiles repo
+"~/.local/share/chezmoi" = "read"
+
+# Neovim plugin libraries
+"~/.local/share/nvim/lazy" = "read"
+
+# Yazi types
+"~/.config/yazi/plugins/types.yazi" = "read"
+
+# Tombi スキーマ.
+"~/.cache/tombi" = "read"
+
+# 機密フォルダ. :root = deny で既に禁止されているが, 二重で禁止する.
+"~/.aws" = "deny"
+"~/.codex" = "deny"
+"~/.config/gcloud" = "deny"
+"~/.config/gh" = "deny"
+"~/.docker" = "deny"
+"~/.git-credentials" = "deny"
+"~/.gnupg" = "deny"
+"~/.kube" = "deny"
+"~/.netrc" = "deny"
+"~/.ssh" = "deny"
+"~/Library/Keychains" = "deny"
+
+# Workspace
+[permissions.work-local.filesystem.":workspace_roots"]
+"." = "write"
+".aws" = "deny"
+"**/.env" = "deny"
+"**/.env.*" = "deny"
+"**/*.env" = "deny"
+"**/*.pem" = "deny"
+"**/*.key" = "deny"
+"**/*.p12" = "deny"
+"**/*.pfx" = "deny"
+
+# Network
+[permissions.work-local.network]
+enabled = false
+
+# Features
+[features]
+apps = false
+browser_use = false
+browser_use_external = false
+browser_use_full_cdp_access = false
+computer_use = false
+hooks = false
+plugins = false
+skill_mcp_dependency_install = false
+
+# Computer Use
+[computer_use]
+default_app_access = "deny"
+
+# Browser Use
+[browser_use]
+allow_history_access = false
+
+[browser_use.default_origin_policy]
+access = "deny"
+downloads = "deny"
+uploads = "deny"
+full_cdp_access = "deny"
+
+# Shell environment
+[shell_environment_policy]
+inherit = "core"
+ignore_default_excludes = false
+experimental_use_profile = false
+
+[shell_environment_policy.set]
+MISE_AUTO_INSTALL = "false"
+MISE_ENV_CACHE = "false"
+MISE_NO_ENV = "true"
+MISE_NO_HOOKS = "true"
+MISE_OFFLINE = "true"
+MISE_TASK_CACHE = "off"
+MISE_TASK_HISTORY = "false"
+TOMBI_OFFLINE = "true"
