@@ -9,6 +9,30 @@
 # UTF-8-MAC から UTF-8 に変換する仕組みを持つ.
 # グロブパターンを利用することで, この正規化形式の違いを zsh 側で吸収する.
 
+# cmigemo の辞書を静的辞書にコンパイルし *.dat へのリンクを作成する.
+typeset -g _complete_migemo_dict="${XDG_DATA_HOME:-"$HOME/.local/share"}/cmigemo/migemo-sdict"
+() {
+    emulate -L zsh
+
+    local migemo_dict="$HOMEBREW_PREFIX/share/cmigemo/utf-8/migemo-dict"
+    (( ${+commands[cmigemo]} )) && [[ -f "$migemo_dict" && -r "$migemo_dict" ]] || return 1
+
+    if [[ ! "$migemo_dict" -ot "$_complete_migemo_dict" ]]; then
+        local sdict_dir="${_complete_migemo_dict:h}"
+        command mkdir -p -- "$sdict_dir" || return 1
+
+        local f
+        for f in "${migemo_dict:h}/"*.dat(.); do
+            command ln -snf -- "$f" "${sdict_dir}/${f:t}" || return 1
+        done
+
+        command cmigemo -q -d "$migemo_dict" --save "$_complete_migemo_dict" -w ' ' &>/dev/null || {
+            command rm -f -- "$_complete_migemo_dict"
+            return 1
+        }
+    fi
+} || return 1
+
 zmodload zsh/parameter
 
 _complete_migemo_clear_cache() {
@@ -206,14 +230,13 @@ _complete_migemo() {
     else
         (( $+commands[cmigemo] )) || return 1
 
-        local migemo_dict="$HOMEBREW_PREFIX/share/migemo/utf-8/migemo-dict"
-        [[ -f "$migemo_dict" ]] || return 1
+        [[ -f "$_complete_migemo_dict" && -r "$_complete_migemo_dict" ]] || return 1
 
         # ローマ字を Migemo の正規表現に変換する.
         # Migemo の正規表現は (|) や [] を使った簡単なものであり,
         # zsh の通常のグロブパターンとしても解釈できる.
         local regex
-        regex=$(command cmigemo -q -n -d "$migemo_dict" -w "$query" 2>/dev/null) || return 1
+        regex=$(command cmigemo -q -n --sdict "$_complete_migemo_dict" -w "$query" 2>/dev/null) || return 1
         [[ -n "$regex" ]] || return 1
 
         # 検索基準と後続パスは実際のパス名なのでエスケープする.
