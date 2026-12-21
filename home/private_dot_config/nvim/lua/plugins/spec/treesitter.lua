@@ -5,11 +5,28 @@ local keydesc = require('plugins.util.keydesc')
 ---@type LazySpec[]
 return {
     {
+        -- 自動で管理させたいため, cmd はあえて定義しない.
         'nvim-treesitter/nvim-treesitter',
-        enabled = vim.fn.executable('tree-sitter') == 1,
-        cmd = { 'TSUpdate' },
-        build = ':TSUpdate',
+        build = function()
+            if vim.fn.executable('tree-sitter') == 1 then
+                -- update は既にインストールされているもののみ対象.
+                require('nvim-treesitter').update(nil, { summary = true })
+            end
+        end,
         init = function()
+            -- tree-sitter CLI が存在しない場合はプラグインの更新を抑止し,
+            -- パーサーとクエリの互換性が崩れることを防ぐ.
+            vim.api.nvim_create_autocmd('User', {
+                group = vim.api.nvim_create_augroup('plugins.nvim-treesitter.pin'),
+                pattern = 'LazyUpdatePre',
+                callback = function()
+                    local spec = require('lazy.core.config').plugins['nvim-treesitter']
+                    spec.pin = vim.fn.executable('tree-sitter') ~= 1
+                end,
+                desc = 'Prevent nvim-treesitter updates without tree-sitter CLI',
+            })
+
+            -- tree-sitter によるインデントを有効にする.
             vim.api.nvim_create_autocmd('User', {
                 group = vim.api.nvim_create_augroup('plugins.nvim-treesitter.enable_indent'),
                 pattern = 'TreesitterAttach',
@@ -17,6 +34,7 @@ return {
                     ---@type self.treesitter.TreesitterAttachData
                     local data = ctx.data
                     if data.spec.indent then
+                        -- lazy.nvim により require でプラグインがロードされる.
                         vim.bo[data.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
                     end
                 end,
@@ -25,7 +43,12 @@ return {
         end,
         config = function()
             -- setup 呼び出し不要. install_dir のデフォルトは stdpath('data') .. '/site'.
-            require('nvim-treesitter').install(vim.tbl_keys(require('self.treesitter.specs')))
+            if vim.fn.executable('tree-sitter') == 1 then
+                -- install は未インストールのパーサーのみ対象. 既存パーサーの更新はされない.
+                -- プラグインが読み込まれる (indentexpr 等) だけで install が走るが,
+                -- 初回以外たいしたコストではないので複雑な遅延ロードの仕組みは導入しない.
+                require('nvim-treesitter').install(vim.tbl_keys(require('self.treesitter.specs')))
+            end
         end,
     },
     {
