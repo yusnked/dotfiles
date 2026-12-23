@@ -1,0 +1,41 @@
+["_shell"]
+hide = true
+# 拡張子やシバンがどちらも無い場合, 対象に含まれないため明示的に含める.
+run = '''
+shell()
+{
+  printf '+ %s\n' "$*" >&2
+  "$@" . \
+    home/private_dot_bash* \
+    home/private_dot_zshenv \
+    home/private_dot_config/zsh/dot_z* \
+    home/private_dot_config/zsh/functions/* \
+    home/private_dot_config/zsh/exact_widgets/* \
+    home/private_dot_config/zsh/completions/*
+}
+shell
+'''
+
+["lint:shell"]
+description = "Lint shell scripts"
+run = { task = "_shell shuck check" }
+
+# Shuck は lint のみ使用する. v0.2.13 で確認した以下の問題が解消されたら format の導入を再検討する.
+# - mlcut: indent-style = "space" で <<-END の本文と終端にスペースが入り, Bash が終端を認識できない.
+# - _complete_migemo: ${tags[(I)*files]} が ${tags[(I) * files]} に変わる.
+#   *files と *directories がタグに一致しなくなり, _main_complete 経由のパス補完が失敗する.
+# - dot_zprofile, dot_zshrc, rc/{completion,env,plugins}.zsh: 匿名関数 `() {` の直前のコメントが消える.
+#   dot_zshrc では直前のコマンドの行末にある `# shuck: ignore=C005` も消え, 整形後に lint が失敗する.
+# - _fzf: 配列代入内の ${(@f)$(...)} に含まれる複数行文字列にタブが混入し, 文字列の内容が変わる.
+#   awk を printf に置き換えても, check.embedded = false にしても再現する.
+# - keep-padding = true で rc/bindkey.zsh の bindkey と prompt_pipestatus の local が行頭に移動する.
+#   rc/bindkey.zsh では再整形すると Ghostty 用のブロックにさらに空行が入る.
+
+# ["format:shell"]
+# description = "Format shell scripts"
+# run = { task = "_shell shuck format" }
+
+["check:shell"]
+description = "Check shell scripts"
+depends = ["lint:shell"]
+# run = { task = "_shell shuck format --check --diff" }

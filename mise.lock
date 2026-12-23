@@ -48,6 +48,48 @@ checksum_source = "mise-versions"
 url = "https://github.com/LuaLS/lua-language-server/releases/download/3.19.4/lua-language-server-3.19.4-win32-x64.zip"
 url_api = "https://api.github.com/repos/LuaLS/lua-language-server/releases/assets/873951861"
 
+[[tools.shuck]]
+version = "0.2.13"
+backend = "aqua:ewhauser/shuck"
+specifiers = ["latest"]
+unsupported_platforms = ["macos-x64"]
+
+[tools.shuck."platforms.linux-arm64"]
+checksum = "sha256:8b8c38ff12a2256f92ddb3f3c8382dbf5b8c5021741313cc90a0babebe7ca64e"
+url = "https://github.com/ewhauser/shuck/releases/download/v0.2.13/shuck-cli-aarch64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/ewhauser/shuck/releases/assets/885171325"
+provenance = "github-attestations"
+
+[tools.shuck."platforms.linux-arm64-musl"]
+checksum = "sha256:48186b285c184008f68691ce885cb5fab8636bc3b7210eac525598592ce2f574"
+url = "https://github.com/ewhauser/shuck/releases/download/v0.2.13/shuck-cli-aarch64-unknown-linux-musl.tar.xz"
+url_api = "https://api.github.com/repos/ewhauser/shuck/releases/assets/885171392"
+provenance = "github-attestations"
+
+[tools.shuck."platforms.linux-x64"]
+checksum = "sha256:b181785d342bf263ca89e4f79d8edec2983de8d451f310e7823b23f3716f6383"
+url = "https://github.com/ewhauser/shuck/releases/download/v0.2.13/shuck-cli-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/ewhauser/shuck/releases/assets/885171522"
+provenance = "github-attestations"
+
+[tools.shuck."platforms.linux-x64-musl"]
+checksum = "sha256:455a4b5868702f6c416b7b1f3da6526e03b67f2d2b03a8ed275639d9763712ad"
+url = "https://github.com/ewhauser/shuck/releases/download/v0.2.13/shuck-cli-x86_64-unknown-linux-musl.tar.xz"
+url_api = "https://api.github.com/repos/ewhauser/shuck/releases/assets/885171543"
+provenance = "github-attestations"
+
+[tools.shuck."platforms.macos-arm64"]
+checksum = "sha256:fc19fab62febc8df19e943e706e0598db085dce69b7869305a7bad147a4b40ff"
+url = "https://github.com/ewhauser/shuck/releases/download/v0.2.13/shuck-cli-aarch64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/ewhauser/shuck/releases/assets/885171313"
+provenance = "github-attestations"
+
+[tools.shuck."platforms.windows-x64"]
+checksum = "sha256:566afc57166abfa3c30af6cb3a59260bc23368fd36437ac7c8ae4c3ec5396685"
+url = "https://github.com/ewhauser/shuck/releases/download/v0.2.13/shuck-cli-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/ewhauser/shuck/releases/assets/885171480"
+provenance = "github-attestations"
+
 [[tools.stylua]]
 version = "2.7.0"
 backend = "aqua:JohnnyMorganz/StyLua"

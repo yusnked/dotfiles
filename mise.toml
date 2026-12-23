@@ -1,8 +1,12 @@
 [settings]
 lockfile = true
 
+[tool_alias]
+shuck = "aqua:ewhauser/shuck"
+
 [tools]
 lua-language-server = "3"
+shuck = "latest"
 stylua = "2"
 tombi = "1"
 

@@ -1,0 +1,26 @@
+[per-file-shell]
+"home/private_dot_bash*" = "bash"
+"home/private_dot_zshenv" = "zsh"
+"home/private_dot_config/zsh/dot_z*" = "zsh"
+"home/private_dot_config/zsh/functions/**" = "zsh"
+"home/private_dot_config/zsh/exact_widgets/**" = "zsh"
+"home/private_dot_config/zsh/completions/**" = "zsh"
+
+[check]
+embedded = true
+
+[format]
+exclude = []
+
+indent-style = "space"
+indent-width = 4
+binary-next-line = false  # 演算子を継続行側に置く.
+switch-case-indent = true
+space-redirects = false
+keep-padding = false  # 桁揃えのための安全な横方向の余白を維持する.
+function-next-line = false  # 関数の開き波括弧を次の行に置く.
+never-split = false  # 可能な限り改行を減らし, コマンドを1行にまとめる.
+
+[lint]
+source-paths = []
+lint-sources = true
