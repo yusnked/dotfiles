@@ -55,10 +55,10 @@ _complete_migemo() {
             # _matcher_num, _matchers, _comp_tags は _main_complete の内部変数.
 
             # matcher-list の最初の試行でのみ実行する.
-            (( _matcher_num == 1 )) || return 1
+            (( _matcher_num == 1 )) || return 1  # shuck: ignore=C006
 
             # 先行するコンプリータが試した関連タグを取得する.
-            local -a tags=(${=_comp_tags})
+            local -a tags=(${=_comp_tags})  # shuck: ignore=C006
             local -i files_tag=${tags[(I)*files]}
             local -i directories_tag=${tags[(I)*directories]}
 

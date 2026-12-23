@@ -1,6 +1,6 @@
 emulate -L zsh
 
-(( ${#__dots_zcompile_paths[@]} )) || return
+(( ${#__dots_zcompile_paths[@]} )) || return  # shuck: ignore=C006
 
 local src
 for src in "${__dots_zcompile_paths[@]}"; do

@@ -29,7 +29,7 @@ __ghostty_screen_edit_execute() {
         local ret=$?
 
         # EDITOR によって変更されたタイトルを CWD 表示に戻す.
-        (( _terminal_title_enabled )) && _terminal_title cwd
+        (( ${_terminal_title_enabled:-0} )) && _terminal_title cwd
 
         return $ret
     } always {

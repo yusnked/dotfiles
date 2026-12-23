@@ -2,7 +2,7 @@
 __bindkey_import_emacs_meta() {
     emulate -L zsh
 
-    local prefix="$1" keymap="${2:-main}" line
+    local prefix="${1-}" keymap="${2:-main}" line
     local -a keylist
 
     # ${1:-^[} にしないのはエディタのハイライトが壊れるため.

@@ -24,3 +24,9 @@ never-split = false  # 可能な限り改行を減らし, コマンドを1行に
 [lint]
 source-paths = []
 lint-sources = true
+
+[[lint.contracts.custom]]
+id = "bash-special-variables"
+when = "always"
+files = ["home/private_dot_bash*"]
+consumes.names = ["HISTCONTROL", "HISTFILESIZE", "HISTSIZE"]

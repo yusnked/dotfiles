@@ -1,3 +1,4 @@
+# shuck: source=private_dot_bashrc
 [[ -r $HOME/.bashrc ]] && source "$HOME/.bashrc"
 
 # vi: set ft=bash:

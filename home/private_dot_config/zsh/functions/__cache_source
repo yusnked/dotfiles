@@ -83,7 +83,7 @@ if [[ ! "$watch" -ot "$cache" ]]; then
     } || return
 fi
 
-source "$cache"
+source "$cache"  # shuck: source=/dev/null
 
 # Benchmark
 #

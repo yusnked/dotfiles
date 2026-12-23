@@ -16,7 +16,7 @@ prompt_pipestatus() {
             ;;
         *)
             print -u2 'usage: prompt_pipestatus {enable|disable|render} [--color=8|--color=256] [--show-success]'
-            print -u2 '       Add ${_prompt_pipestatus} to PROMPT or RPROMPT with PROMPT_SUBST enabled.'
+            print -u2 '       Add ${_prompt_pipestatus} to PROMPT or RPROMPT with PROMPT_SUBST enabled.'  # shuck: ignore=C005
             return 2
             ;;
     esac

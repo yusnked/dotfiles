@@ -25,7 +25,7 @@ setopt CD_SILENT
 # cdpath=()
 
 # ディレクトリスタックの最大保持数.
-DIRSTACKSIZE=20
+DIRSTACKSIZE=20  # shuck: ignore=C001
 
 
 # ==========================================================

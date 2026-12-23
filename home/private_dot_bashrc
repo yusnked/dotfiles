@@ -303,7 +303,7 @@ mkcd() {
     local dir="$1"
     [[ "$dir" == /* ]] || dir="./$dir"
 
-    command mkdir -p -- "$dir" && builtin cd -- "$dir"
+    command mkdir -p -- "$dir" && builtin cd -- "$dir" || return
 }
 
 cdr() {
@@ -312,7 +312,7 @@ cdr() {
     dir="${root}${1:+/$1}"
 
     if [[ -d "$dir" && -x "$dir" ]]; then
-        builtin cd -- "$dir"
+        builtin cd -- "$dir" || return
     else
         printf 'cdr: cannot change directory: %s\n' "$dir" >&2
         return 1
@@ -328,9 +328,9 @@ if command -v chezmoi >/dev/null; then
         dir="$(chezmoi target-path "$PWD" 2>/dev/null || chezmoi source-path "$PWD" 2>/dev/null)"
 
         if [[ -d "$dir" && -x "$dir" ]]; then
-            builtin cd -- "$dir"
+            builtin cd -- "$dir" || return
         elif [[ "$PWD" == "$HOME" ]]; then
-            builtin cd -- "$(chezmoi source-path)"
+            builtin cd -- "$(chezmoi source-path)" || return
         else
             printf 'chezmoi-toggle: not in a chezmoi-managed directory.\n' >&2
             return 1

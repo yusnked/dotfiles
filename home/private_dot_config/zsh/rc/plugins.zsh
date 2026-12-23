@@ -2,7 +2,7 @@
 # 自動的に呼び出される設定関数.
 zvm_config() {
     # Insert モードから始める.
-    ZVM_LINE_INIT_MODE="$ZVM_MODE_INSERT"
+    ZVM_LINE_INIT_MODE="$ZVM_MODE_INSERT"  # shuck: ignore=C001
 }
 # 初期化後にバインドキーの設定を呼び出す.
 zvm_after_init_commands+=(__bindkey_setup)
@@ -37,10 +37,10 @@ __plugin_fzf_setup() {
     FZF_ALT_C_COMMAND='fd --color=always --hidden --no-ignore-vcs --type=d'
 
     local preview="--preview-window='default,right,60%,~3,<84(down,50%,~3)'"
-    FZF_CTRL_R_OPTS="--history='$XDG_DATA_HOME/fzf/history-command' --bind='ctrl-t:ignore'"
-    FZF_CTRL_T_OPTS="$preview --ansi"
-    FZF_ALT_C_OPTS="$preview --ansi"
-    FZF_COMPLETION_OPTS="$preview --ansi"
+    FZF_CTRL_R_OPTS="--history='$XDG_DATA_HOME/fzf/history-command' --bind='ctrl-t:ignore'"  # shuck: ignore=C001
+    FZF_CTRL_T_OPTS="$preview --ansi"  # shuck: ignore=C001
+    FZF_ALT_C_OPTS="$preview --ansi"  # shuck: ignore=C001
+    FZF_COMPLETION_OPTS="$preview --ansi"  # shuck: ignore=C001
 
     __cache_source "$commands[fzf]" 'fzf --zsh'
 
@@ -84,7 +84,7 @@ __plugin_fzf_tab_setup() {
     zstyle -s ':completion:*' list-grouped __plugin_fzf_tab_orig_list_grouped ||
         __plugin_fzf_tab_orig_list_grouped=true
 
-    source "$dir/fzf-tab.plugin.zsh" || return
+    source "$dir/fzf-tab.plugin.zsh" || return  # shuck: source=/dev/null
 
     # Tab を復元して fzf-tab-complete の呼び出しキーを設定.
     local trigger='^X^R'

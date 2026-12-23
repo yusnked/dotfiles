@@ -87,15 +87,15 @@ done
 
 # 動画の切り出し
 clips_count=$((${#__mlcut_start_time_array[@]} - 1))
-if ! [[ $clips_count > -1 ]]; then
+if ! (( clips_count > -1 )); then
     exit 1
 fi
 
 function get_output_filename() {
     local count=$1
-    if [[ $clips_count == 0 ]]; then
+    if (( clips_count == 0 )); then
         echo "${input_file_name}_clip.${input_file_ext}"
-    elif [[ $clips_count > 0 ]]; then
+    elif (( clips_count > 0 )); then
         echo "${input_file_name}_clip_${count}.${input_file_ext}"
     fi
 }
@@ -106,7 +106,7 @@ for count in $(seq 0 ${clips_count}); do
 done
 
 # 切り出した動画を結合
-if [[ ${clips_count} > 0 ]]; then
+if (( clips_count > 0 )); then
     ffmpeg -safe 0 -f concat -i "${input_file_name}_clips.txt" -c:v copy -c:a copy -map 0:v -map 0:a "${input_file_name}_clips.${input_file_ext}"
 fi
 

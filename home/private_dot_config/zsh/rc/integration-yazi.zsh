@@ -33,9 +33,10 @@ if [[ "$1" == --yazi-context ]]; then
         # 継承した export 属性や既存の型を消してから,
         # 通常のグローバル変数として初期化する.
         builtin unset h H s d S D y Y || return 1
-        builtin typeset -g h="${fields[1]}" H="${fields[2]}" || return 1
+        builtin typeset -g h="${fields[1]}" H="${fields[2]}" || return 1  # shuck: ignore=C001
 
         # Lua 側と同じ順序で, ヘッダー直後から各配列を復元する.
+        typeset -ga s d S D y Y  # shuck: ignore=C001
         local key
         local -i start=5 count
         for key in s d S D y Y; do

@@ -52,11 +52,11 @@ tmp="$(mktemp -t "yazi-tmp.XXXXXX")" || return
 
     autoload -Uz prompt_refresh _terminal_title _osc7_notify_cwd
     prompt_refresh
-    (( _terminal_title_enabled )) && _terminal_title cwd
+    (( ${_terminal_title_enabled:-0} )) && _terminal_title cwd
     _osc7_notify_cwd
 
     # Yazi が終了時に解除した bracketed paste を ZLE 用に戻す.
-    if (( ${#zle_bracketed_paste} == 2 )); then
+    if (( ${#zle_bracketed_paste} == 2 )); then  # shuck: ignore=C006
         builtin printf '%s' "${zle_bracketed_paste[1]}" >/dev/tty
     fi
 }

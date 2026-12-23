@@ -11,7 +11,7 @@ function get_sorted_files() {
 function rename_without_ext() {
     local -r orig=${1#./}
     local -r ext=${orig##*.}
-    if [[ $ext != $orig ]]; then
+    if [[ $ext != "$orig" ]]; then
         mv "$orig" "${2}.$ext"
     else
         mv "$orig" "$2"
@@ -25,7 +25,7 @@ fi
 
 readonly start_number=${1:-1}
 if ! (( start_number >= 0 )); then
-    echo 'Error: need $1 >= 0' >&2
+    echo 'Error: need $1 >= 0' >&2  # shuck: ignore=C005
     exit 1
 fi
 
@@ -52,7 +52,7 @@ if [[ -z $clipboard ]]; then
 fi
 
 for file in "${files[@]}"; do
-    without_prefix="${file#./$uniq_prefix}"
+    without_prefix="${file#./"$uniq_prefix"}"
     mv "$file" "${clipboard}${without_prefix}"
 done
 
