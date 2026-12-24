@@ -3,12 +3,15 @@
 if [[ -v DOTS_ZPROFILE_LOADED ]]; then
     # zprofile に含まれる非ログインシェル時にも必要な設定をここで行う.
     typeset -aU __dots_zcompile_paths
-    source() { __dots_zcompile_paths+=("$1"); builtin source "$@"; }
+    source() {
+        __dots_zcompile_paths+=("$1")
+        builtin source "$@"
+    }
 
     autoload -Uz __rc_print __cache_source
 
     typeset -U PATH path FPATH fpath
-    typeset -TU INFOPATH infopath  # shuck: ignore=C001
+    typeset -TU INFOPATH infopath # shuck: ignore=C001
 else
     # shuck: source=dot_zprofile
     source "$ZDOTDIR/.zprofile"
@@ -21,38 +24,40 @@ if [[ -n ${YAZI_ID-} ]]; then
     builtin source "$ZDOTDIR/rc/integration-yazi.zsh"
 fi
 
-
-source "$ZDOTDIR/rc/env.zsh"  # shuck: source=rc/env.zsh
-source "$ZDOTDIR/rc/options.zsh"  # shuck: source=rc/options.zsh
-source "$ZDOTDIR/rc/completion.zsh"  # shuck: source=rc/completion.zsh
+source "$ZDOTDIR/rc/env.zsh"        # shuck: source=rc/env.zsh
+source "$ZDOTDIR/rc/options.zsh"    # shuck: source=rc/options.zsh
+source "$ZDOTDIR/rc/completion.zsh" # shuck: source=rc/completion.zsh
 
 # 端末側の ^S / ^Q によるフロー制御を無効化する.
 [[ -t 0 ]] && stty -ixon
 
 # 関数定義のみ含まれる.
-source "$ZDOTDIR/rc/bindkey.zsh"  # shuck: source=rc/bindkey.zsh
+source "$ZDOTDIR/rc/bindkey.zsh" # shuck: source=rc/bindkey.zsh
 
 # Ghostty シェル統合 (プラグインより先に読み込む).
 # キャッシュパスの短縮・一定化の為 GHOSTTY_RESOURCES_DIR を展開せずに渡す.
-if [[ -n "$GHOSTTY_RESOURCES_DIR" ]]; then
+if [[ -n $GHOSTTY_RESOURCES_DIR ]]; then
     () {
         local integration="/shell-integration/zsh/ghostty-integration"
         __cache_source "$GHOSTTY_RESOURCES_DIR$integration" \
-            'cat "$GHOSTTY_RESOURCES_DIR'$integration'"'  # shuck: ignore=C005
+            'cat "$GHOSTTY_RESOURCES_DIR'$integration'"' # shuck: ignore=C005
     }
 fi
 
 # plugins.zsh で zsh-defer が読み込まれるので遅延ロードはこれより下に書く.
-zsh-defer() { autoload -Uz __zsh_defer_dummy; __zsh_defer_dummy "$@"; }
-source "$ZDOTDIR/rc/plugins.zsh"  # shuck: source=rc/plugins.zsh
+zsh-defer() {
+    autoload -Uz __zsh_defer_dummy
+    __zsh_defer_dummy "$@"
+}
+source "$ZDOTDIR/rc/plugins.zsh" # shuck: source=rc/plugins.zsh
 
-source "$ZDOTDIR/rc/prompt.zsh"  # shuck: source=rc/prompt.zsh
+source "$ZDOTDIR/rc/prompt.zsh" # shuck: source=rc/prompt.zsh
 
 # mise
-zsh-defer -a -c '(( $+commands[mise] )) && eval "$(mise activate zsh)"'  # shuck: ignore=C005
+zsh-defer -a -c '(( $+commands[mise] )) && eval "$(mise activate zsh)"' # shuck: ignore=C005
 
 # zsh-patina activate は daemon 起動や socket path 生成を伴うためキャッシュ不可.
-zsh-defer -c '(( $+commands[zsh-patina] )) && eval "$(zsh-patina activate)"'  # shuck: ignore=C005
+zsh-defer -c '(( $+commands[zsh-patina] )) && eval "$(zsh-patina activate)"' # shuck: ignore=C005
 
 # compinit
 # FPATH 設定はこれより前に, compdef を直接呼ぶ処理は zsh-defer を使ってこれより後に書く.

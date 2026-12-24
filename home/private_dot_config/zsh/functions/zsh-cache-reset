@@ -1,6 +1,6 @@
 emulate -L zsh
 
-[[ -n "$XDG_CACHE_HOME" ]] || return 1
+[[ -n $XDG_CACHE_HOME ]] || return 1
 
 command rm -f -- \
     "$XDG_CACHE_HOME/zsh/source/"*.{zsh,zwc}(N.) \

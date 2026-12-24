@@ -7,26 +7,26 @@ __rc_print() {
 
     local kind text message
 
-    if (( $# > 1 )); then
+    if (($# > 1)); then
         kind="$1"
         text="$2"
     else
         text="$1"
     fi
 
-    if [[ -n "$kind" ]]; then
+    if [[ -n $kind ]]; then
         local color
         case "${(U)kind}" in
-            ERROR) color=red;;
-            WARN*) color=yellow;;
-            *)     color=cyan;;
+            ERROR) color=red ;;
+            WARN*) color=yellow ;;
+            *) color=cyan ;;
         esac
         message="%B%F{$color}${kind//\%/%%}%f%b: "
     fi
 
     message="$message${text//\%/%%}"
 
-    if (( $+__rc_print_messages )); then
+    if (($+__rc_print_messages)); then
         __rc_print_messages+=("$message")
     else
         zle -I
@@ -37,7 +37,7 @@ __rc_print() {
 __rc_print_flush() {
     emulate -L zsh
 
-    if (( ${#__rc_print_messages} )); then
+    if ((${#__rc_print_messages})); then
         zle -I
         print -Plu2 -- "${__rc_print_messages[@]}"
     fi

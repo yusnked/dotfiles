@@ -23,12 +23,12 @@ prompt_dots_fallback_precmd() {
 # +vi- は vcs_info のフック関数のプレフィックス.
 +vi-prompt-dots-fallback-escape-branch() {
     # ブランチ名に % が含まれるとプロンプト展開されるためエスケープする.
-    hook_com[branch]="${hook_com[branch]//\%/%%}"  # shuck: ignore=C006
+    hook_com[branch]="${hook_com[branch]//\%/%%}" # shuck: ignore=C006
 }
 
 prompt_dots_fallback_setup() {
     emulate -L zsh
-    prompt_opts=(cr percent sp subst)  # shuck: ignore=C001
+    prompt_opts=(cr percent sp subst) # shuck: ignore=C001
 
     zstyle ':vcs_info:*' enable git
 

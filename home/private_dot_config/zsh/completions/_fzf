@@ -78,9 +78,9 @@ if [[ $PREFIX == [-+]* ]]; then
             # ファイル末尾に空行がなくても最後の項目を出力する.
             END { emit() }
         ')}")
-        (( ${#_fzf_options} )) && _store_cache fzf-help-options _fzf_options
+        ((${#_fzf_options})) && _store_cache fzf-help-options _fzf_options
     fi
-    (( ${#_fzf_options} )) || return 1
+    ((${#_fzf_options})) || return 1
     _describe -o 'options' _fzf_options
     return
 fi

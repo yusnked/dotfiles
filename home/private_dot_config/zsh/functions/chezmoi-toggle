@@ -3,9 +3,9 @@ emulate -L zsh
 local dir
 dir="$(chezmoi target-path "$PWD" 2>/dev/null || chezmoi source-path "$PWD" 2>/dev/null)"
 
-if [[ -d "$dir" && -x "$dir" ]]; then
+if [[ -d $dir && -x $dir ]]; then
     builtin cd -- "$dir"
-elif [[ "$PWD" == "$HOME" ]]; then
+elif [[ $PWD == "$HOME" ]]; then
     builtin cd -- "$(chezmoi source-path)"
 else
     printf 'chezmoi-toggle: not in a chezmoi-managed directory.\n' >&2

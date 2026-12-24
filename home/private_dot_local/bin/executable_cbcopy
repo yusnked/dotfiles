@@ -5,11 +5,11 @@
 # SSH 経由ではローカル端末への OSC 52 を優先する.
 
 osc_52() {
-    printf '\033]52;c;%s\007' "$(base64 | tr -d '\r\n')" > /dev/tty
+    printf '\033]52;c;%s\007' "$(base64 | tr -d '\r\n')" >/dev/tty
 }
 
 if [ -n "${SSH_CONNECTION:-}${SSH_CLIENT:-}${SSH_TTY:-}" ] &&
-   [ -w /dev/tty ] && command -v base64 >/dev/null 2>&1; then
+    [ -w /dev/tty ] && command -v base64 >/dev/null 2>&1; then
     osc_52
 elif [ -n "${WAYLAND_DISPLAY:-}" ] && command -v wl-copy >/dev/null 2>&1; then
     wl-copy

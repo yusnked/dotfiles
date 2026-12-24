@@ -2,7 +2,7 @@
 
 local root_dir expl
 
-if (( $+commands[git] )); then
+if (($+commands[git])); then
     root_dir="${$(git rev-parse --show-toplevel 2>/dev/null):-"$HOME"}"
 else
     root_dir=$HOME

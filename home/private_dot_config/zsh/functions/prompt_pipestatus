@@ -2,7 +2,7 @@ prompt_pipestatus() {
     emulate -L zsh
 
     local cmd=$1
-    (( $# )) && shift
+    (($#)) && shift
 
     case $cmd in
         enable)
@@ -16,7 +16,7 @@ prompt_pipestatus() {
             ;;
         *)
             print -u2 'usage: prompt_pipestatus {enable|disable|render} [--color=8|--color=256] [--show-success]'
-            print -u2 '       Add ${_prompt_pipestatus} to PROMPT or RPROMPT with PROMPT_SUBST enabled.'  # shuck: ignore=C005
+            print -u2 '       Add ${_prompt_pipestatus} to PROMPT or RPROMPT with PROMPT_SUBST enabled.' # shuck: ignore=C005
             return 2
             ;;
     esac
@@ -29,9 +29,9 @@ __prompt_pipestatus_enable() {
     local color_mode=256
     local show_success=0
 
-    while (( $# > 0 )); do
+    while (($# > 0)); do
         case $1 in
-            --color=8|--color=256)
+            --color=8 | --color=256)
                 color_mode=${1#*=}
                 shift
                 ;;
@@ -83,7 +83,7 @@ __prompt_pipestatus_preexec() {
 }
 
 __prompt_pipestatus_precmd() {
-    local  ret=$? ps=("${pipestatus[@]}")
+    local ret=$? ps=("${pipestatus[@]}")
 
     emulate -L zsh
 
@@ -94,7 +94,7 @@ __prompt_pipestatus_precmd() {
 
     __prompt_pipestatus_executing=''
 
-    if (( ret == 0 && ${__prompt_pipestatus_show_success:-0} == 0 )); then
+    if ((ret == 0 && ${__prompt_pipestatus_show_success:-0} == 0)); then
         _prompt_pipestatus=''
         return
     fi
@@ -128,10 +128,10 @@ __prompt_pipestatus_render() {
     local code color value out
 
     for code in "$@"; do
-        if (( code >= 129 && code <= 159 )); then
+        if ((code >= 129 && code <= 159)); then
             color=$color_signal
             value=${signals[code - 127]:-$code}
-        elif (( code == 0 )); then
+        elif ((code == 0)); then
             color=$color_success
             value=$code
         else

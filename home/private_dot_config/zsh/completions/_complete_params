@@ -23,7 +23,7 @@ width=${#:-words[CURRENT]}
 print -u2 -f '%-*s = %s\n' "$width" CURRENT "$CURRENT"
 print -u2 -f '%-*s = %s\n' "$width" 'words[CURRENT]' "${(qqq)words[CURRENT]}"
 
-for (( i = 1; i <= $#words; i++ )); do
+for ((i = 1; i <= $#words; i++)); do
     print -u2 -f '%-*s = %s\n' "$width" "words[$i]" "${(qqq)words[i]}"
 done
 
@@ -42,7 +42,7 @@ print -u2 -r -- '--- compstate ---'
 width=0
 for key in ${(ok)compstate}; do
     label="compstate[$key]"
-    (( ${#label} > width )) && width=${#label}
+    ((${#label} > width)) && width=${#label}
 done
 
 for key in ${(ok)compstate}; do

@@ -2,14 +2,14 @@ emulate -L zsh
 
 local started ret
 
-if ! docker info &> /dev/null; then
+if ! docker info &>/dev/null; then
     docker desktop start
     ret=$?
 
     # Docker がカーソルを非表示のままにするため, エスケープシーケンスで再表示する.
     print -n $'\033[?25h'
 
-    (( ret == 0 )) || return $ret
+    ((ret == 0)) || return $ret
     started=1
 fi
 

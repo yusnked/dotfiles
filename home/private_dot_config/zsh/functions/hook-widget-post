@@ -2,8 +2,8 @@
 
 emulate -L zsh
 
-[[ "$1" =~ ^[a-z-]+$ ]] || return
-[[ "$2" =~ ^[a-z_-]+$ ]] || return
+[[ $1 =~ ^[a-z-]+$ ]] || return
+[[ $2 =~ ^[a-z_-]+$ ]] || return
 
 local widget="$1" orig_widget="${1}-orig" hook="$2"
 local wrapper="__hook_widget_post_wrapper_${1//-/_}"

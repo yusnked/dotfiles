@@ -12,9 +12,9 @@ prompt_powerlevel10k_setup() {
     builtin source "$dir/powerlevel10k.zsh-theme" || return
 
     # テーマ切り替え時の cleanup を登録する.
-    if (( $+functions[powerlevel10k_plugin_unload] )); then
+    if (($+functions[powerlevel10k_plugin_unload])); then
         prompt_cleanup powerlevel10k_plugin_unload
-    elif (( $+functions[prompt_powerlevel9k_teardown] )); then
+    elif (($+functions[prompt_powerlevel9k_teardown])); then
         prompt_cleanup prompt_powerlevel9k_teardown
     fi
 }
@@ -23,7 +23,7 @@ prompt_powerlevel10k_refresh() {
     setopt localoptions localtraps
 
     # テーマが有効で各関数が存在し, 初期化済みなら再計算関数を呼び出し再描画する.
-    if (( ${__p9k_enabled:-0} && ${+functions[_p9k_precmd_impl]} && ${+functions[p10k]} )) &&
+    if ((${__p9k_enabled:-0} && ${+functions[_p9k_precmd_impl]} && ${+functions[p10k]})) &&
         [[ -n ${_p9k__param_sig-} ]] &&
         _p9k_precmd_impl
     then

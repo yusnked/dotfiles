@@ -2,14 +2,14 @@
 
 set -eo pipefail
 
-[[ "$#" -gt 0 && -e "$1" ]] || exit 1
+[[ $# -gt 0 && -e $1 ]] || exit 1
 
 dir="$1"
-[[ -d "$dir" ]] || dir="$(dirname -- "$dir")"
+[[ -d $dir ]] || dir="$(dirname -- "$dir")"
 
 old_pwd="$PWD"
 CDPATH='' builtin cd -L -- "$dir"
-[[ "$PWD" == "$old_pwd" ]] && exit 0
+[[ $PWD == "$old_pwd" ]] && exit 0
 
 dir="$PWD"
 

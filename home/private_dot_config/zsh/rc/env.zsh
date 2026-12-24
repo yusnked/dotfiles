@@ -1,9 +1,9 @@
-if (( $+commands[nvim] )); then
+if (($+commands[nvim])); then
     export EDITOR=nvim
     export MANPAGER='nvim +Man!'
     export MANWIDTH=999
 else
-    if (( $+commands[vim] )); then
+    if (($+commands[vim])); then
         export EDITOR=vim
     else
         export EDITOR=vi
@@ -46,6 +46,6 @@ export _ZO_DATA_DIR="$XDG_DATA_HOME/zoxide"
 
 # vivid (LS_COLORS)
 () {
-    [[ "$COLORTERM" != truecolor ]] && local no_tc='--color-mode 8-bit '
+    [[ $COLORTERM != truecolor ]] && local no_tc='--color-mode 8-bit '
     __cache_source "$commands[vivid]" "vivid ${no_tc-}generate tokyonight-night" LS_COLORS
 }

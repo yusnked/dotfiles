@@ -6,7 +6,7 @@ autoload -Uz add-zle-hook-widget _terminal_title
 __ghostty_screen_edit_execute() {
     emulate -L zsh
 
-    (( __ghostty_screen_edit_cursor >= 0 )) || return 1
+    ((__ghostty_screen_edit_cursor >= 0)) || return 1
 
     {
         local file="$BUFFER"
@@ -15,12 +15,12 @@ __ghostty_screen_edit_execute() {
         BUFFER=''
         zle -R
 
-        [[ -f "$file" ]] || return 1
+        [[ -f $file ]] || return 1
 
         # 空の引数を保持するために代入を 2 回に分ける.
         local -a editor_argv=(${(z)EDITOR})
         editor_argv=("${(@Q)editor_argv}")
-        [[ -n "${editor_argv[1]}" ]] || return 1
+        [[ -n ${editor_argv[1]} ]] || return 1
 
         # Vim / Neovim の場合は, ファイルを開いた直後に最終行へ移動する.
         [[ ${editor_argv[1]:t} == (vim|nvim) ]] && editor_argv+=('+normal! G')
@@ -29,11 +29,11 @@ __ghostty_screen_edit_execute() {
         local ret=$?
 
         # EDITOR によって変更されたタイトルを CWD 表示に戻す.
-        (( ${_terminal_title_enabled:-0} )) && _terminal_title cwd
+        ((${_terminal_title_enabled:-0})) && _terminal_title cwd
 
         return $ret
     } always {
-        (( $? )) && zle -I
+        (($?)) && zle -I
 
         # 元の入力内容を復元する.
         zle get-line && CURSOR=$__ghostty_screen_edit_cursor
@@ -42,11 +42,11 @@ __ghostty_screen_edit_execute() {
         # Ghostty の一時ファイルとディレクトリを削除する.
         # .. やシンボリックリンク等がパスに含まれていた場合は削除しない.
         local dir="${file:h}"
-        if [[ -f "$file" && -O "$file" && -O "$dir" &&
-            "$file" == "${file:P}" &&
-            "${file:t}" == screen.txt &&
-            "${dir:t}" =~ '^[A-Za-z0-9_-]{22}$' &&
-            "$file" == /(var|private/var|tmp)/* ]]
+        if [[ -f $file && -O $file && -O $dir &&
+            $file == "${file:P}" &&
+            ${file:t} == screen.txt &&
+            ${dir:t} =~ '^[A-Za-z0-9_-]{22}$' &&
+            $file == /(var|private/var|tmp)/* ]]
         then
             command rm -f -- "$file" && command rmdir -- "$dir" 2>/dev/null
         fi
@@ -72,7 +72,7 @@ ghostty-screen-edit() {
     fi
 
     # 現在の入力内容をバッファスタックに退避しカーソル位置を保存する.
-    (( __ghostty_screen_edit_cursor < 0 )) || return 1
+    ((__ghostty_screen_edit_cursor < 0)) || return 1
     local -i cursor=$CURSOR
     zle push-line -n 1 || return 1
     __ghostty_screen_edit_cursor=$cursor
@@ -122,7 +122,7 @@ EOF
 
     # osascript が失敗したらバッファを元に戻す.
     local ret=$?
-    if (( ret )); then
+    if ((ret)); then
         zle -I
         zle get-line && CURSOR=$cursor
         __ghostty_screen_edit_cursor=-1

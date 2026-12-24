@@ -5,39 +5,39 @@ local name="${cmdline//[^a-zA-Z0-9_.+=,@:-]/%}"
 local cache="$XDG_CACHE_HOME/zsh/source/${name}${env:+--}${env:-}.zsh"
 
 # キャッシュが有効なホットパスでは 1 回の判定だけで読み込めるようにする.
-if [[ ! "$watch" -ot "$cache" ]]; then
+if [[ ! $watch -ot $cache ]]; then
     () {
         emulate -L zsh
 
-        __cache_source_print () {
-            (( $+functions[__rc_print] )) && __rc_print "$1" "$2${2:+: }${(D)cache}"
+        __cache_source_print() {
+            (($+functions[__rc_print])) && __rc_print "$1" "$2${2:+: }${(D)cache}"
             return 0
         }
 
         local tmp
 
         {
-            if [[ ! -e "$watch" ]]; then
+            if [[ ! -e $watch ]]; then
                 __cache_source_print ERROR watch
                 return 1
             fi
 
             local pattern='^[A-Z_][A-Z0-9_]*$'
-            if [[ -n "$env" && ! "$env" =~ $pattern ]]; then
+            if [[ -n $env && ! $env =~ $pattern ]]; then
                 __cache_source_print ERROR env
                 return 1
             fi
 
             local -a cmd_words=(${(z)cmdline})
             local cmd=${(Q)cmd_words[1]}
-            [[ -n "$cmd" ]] || return 1
+            [[ -n $cmd ]] || return 1
 
             # cmd が利用可能な外部コマンド, 実行可能な絶対パス, 関数のいずれでもなければ
             # キャッシュは不要と判断し, エラーメッセージを出さずに return する.
             if ! {
-                (( $+commands[$cmd] )) ||
-                [[ "$cmd" == /* && -x "$cmd" ]] ||
-                (( $+functions[$cmd] ))
+                (($+commands[$cmd])) ||
+                    [[ $cmd == /* && -x $cmd ]] ||
+                    (($+functions[$cmd]))
             }; then
                 return 1
             fi
@@ -49,7 +49,7 @@ if [[ ! "$watch" -ot "$cache" ]]; then
             # RANDOM を追加してもサブシェル間の衝突対策にはならない.
             tmp="${cache}.$$"
 
-            if [[ -n "$env" ]]; then
+            if [[ -n $env ]]; then
                 local value
 
                 if ! value="$(eval "$cmdline")"; then
@@ -59,12 +59,12 @@ if [[ ! "$watch" -ot "$cache" ]]; then
 
                 # シングルクォートをエスケープする (${(q)value} より高速).
                 local escaped=${value//\'/\'\\\'\'}
-                if ! print -r -- "export $env='$escaped'" > "$tmp"; then
+                if ! print -r -- "export $env='$escaped'" >"$tmp"; then
                     __cache_source_print ERROR write
                     return 1
                 fi
             else
-                if ! eval "$cmdline" > "$tmp"; then
+                if ! eval "$cmdline" >"$tmp"; then
                     __cache_source_print ERROR cmd
                     return 1
                 fi
@@ -77,13 +77,13 @@ if [[ ! "$watch" -ot "$cache" ]]; then
 
             __cache_source_print Cached
         } always {
-            [[ -n "$tmp" && -e "$tmp" ]] && command rm -f -- "$tmp"
+            [[ -n $tmp && -e $tmp ]] && command rm -f -- "$tmp"
             unset -f __cache_source_print 2>/dev/null
         }
     } || return
 fi
 
-source "$cache"  # shuck: source=/dev/null
+source "$cache" # shuck: source=/dev/null
 
 # Benchmark
 #

@@ -6,7 +6,7 @@ builtin zle || return 1
 local theme="${prompt_theme[0]:-${prompt_theme[1]:-}}"
 local fn="prompt_${theme}_refresh"
 
-if (( ${+functions[$fn]} )); then
+if ((${+functions[$fn]})); then
     "$fn"
 else
     zle .reset-prompt

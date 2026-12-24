@@ -1,14 +1,14 @@
 emulate -L zsh
 
-(( ${#__dots_zcompile_paths[@]} )) || return  # shuck: ignore=C006
+((${#__dots_zcompile_paths[@]})) || return # shuck: ignore=C006
 
 local src
 for src in "${__dots_zcompile_paths[@]}"; do
     # [[ ! "$src" -ot "${src}.zwc" ]] の比較の仕方はキャッシュが古い場合とない場合を
     # 同時に扱えて便利な一方, mtime が粗いファイルシステムだと同じ時刻に丸められて
     # 毎回コンパイルされる可能性がある.
-    if [[ ! "$src" -ot "${src}.zwc" && -r "$src" ]]; then
-        zcompile "$src" && (( $+functions[__rc_print] )) &&
+    if [[ ! $src -ot "${src}.zwc" && -r $src ]]; then
+        zcompile "$src" && (($+functions[__rc_print])) &&
             __rc_print Compiled "${(D)src}"
     fi
 done

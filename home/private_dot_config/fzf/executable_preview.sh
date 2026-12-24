@@ -43,7 +43,7 @@ hex_file() {
     elif command -v hexdump >/dev/null 2>&1; then
         exec hexdump -C -n 16384 -- "$1"
     else
-        exec od -Ax -tx1 -N 16384 < "$1"
+        exec od -Ax -tx1 -N 16384 <"$1"
     fi
 }
 
@@ -59,7 +59,7 @@ image() {
         ((cols < 1)) && cols=1
         ((lines < 1)) && lines=1
 
-        if [[ "$TERM_PROGRAM" != ghostty ]]; then
+        if [[ $TERM_PROGRAM != ghostty ]]; then
             exec chafa \
                 --format=symbols \
                 --probe=off \
@@ -105,34 +105,34 @@ header() {
 }
 
 # Ghostty なら画像削除用エスケープシーケンスをまず送る.
-[[ "$TERM_PROGRAM" == ghostty ]] && printf '\033_Ga=d,d=A\033\\'
+[[ $TERM_PROGRAM == ghostty ]] && printf '\033_Ga=d,d=A\033\\'
 
 target="${1:-}"
 # 誤爆の可能性から / は除外する.
-[[ -n "$target" && "$target" != '/' ]] || exit 0
-[[ -e "$target" || -L "$target" ]] || exit 0
+[[ -n $target && $target != '/' ]] || exit 0
+[[ -e $target || -L $target ]] || exit 0
 
 # header のファイルパスを簡素化するために cd するので target は絶対パスにする.
 target="${target%/}"
-[[ "$target" == /* ]] || target="$PWD/$target"
+[[ $target == /* ]] || target="$PWD/$target"
 
 builtin cd -- "${target%/*}/" 2>/dev/null || :
 
 # mime 取得 (リンク先もたどる).
-if [[ -L "$target" && ! -e "$target" ]]; then
+if [[ -L $target && ! -e $target ]]; then
     mime='inode/symlink'
 else
     mime="$(file -Lb --mime -- "$target" 2>/dev/null)" || mime=unknown
 fi
 header
 
-if [[ -L "$target" && ! -e "$target" ]]; then
+if [[ -L $target && ! -e $target ]]; then
     printf '%s\n' '<BROKEN SYMLINK>'
     exit 0
-elif [[ ! -f "$target" && ! -d "$target" ]]; then
+elif [[ ! -f $target && ! -d $target ]]; then
     printf '%s\n' '<SPECIAL FILE>'
     exit 0
-elif [[ ! -r "$target" ]]; then
+elif [[ ! -r $target ]]; then
     printf '%s\n' '<PERMISSION DENIED>'
     exit 0
 fi
@@ -154,9 +154,9 @@ case "$mime" in
     *charset=us-ascii | *charset=utf-8)
         # テキストの先頭 32 KiB を表示する (マルチバイト文字が途中で切れる問題あり).
         # head -c は POSIX 非標準だが OpenBSD 以外で使える.
-        head -c 32768 < "$target" | cat_file
+        head -c 32768 <"$target" | cat_file
         ;;
     *)
-        head -c 32768 < "$target" | convert_encoding | cat_file
+        head -c 32768 <"$target" | convert_encoding | cat_file
         ;;
 esac

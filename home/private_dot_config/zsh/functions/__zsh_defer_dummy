@@ -4,7 +4,7 @@ if [[ -z $__zsh_defer_dummy_warned ]]; then
 fi
 
 local pattern='^[+-][12dmshpra]+$'
-while (( $# )); do
+while (($#)); do
     case $1 in
         [-+][12dmshpra]*)
             if [[ $1 =~ $pattern ]]; then
@@ -14,14 +14,14 @@ while (( $# )); do
             fi
             ;;
         -t)
-            if (( $# < 2 )); then
+            if (($# < 2)); then
                 print -u2 -r -- 'zsh-defer-dummy: missing argument for -t'
                 return 1
             fi
             shift 2
             ;;
         -c)
-            if (( $# < 2 )); then
+            if (($# < 2)); then
                 print -u2 -r -- 'zsh-defer-dummy: missing argument for -c'
                 return 1
             fi
@@ -35,7 +35,7 @@ while (( $# )); do
     esac
 done
 
-(( $# )) || return 0
+(($#)) || return 0
 
 "$@"
 

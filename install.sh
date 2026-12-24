@@ -25,7 +25,7 @@ prompt() {
     printf '\n%s: %s [Y/n]: ' "$SCRIPT_NAME" "$1"
     IFS= read -r answer || return 1
     case "$answer" in
-        [nN]|[nN][oO]) return 1 ;;
+        [nN] | [nN][oO]) return 1 ;;
         *) return 0 ;;
     esac
 }
@@ -55,10 +55,14 @@ brew_bin() {
 }
 
 # まず ~/.local/bin に chezmoi をインストールする. 既に存在すれば上書きされる.
-installer=$(download "$CHEZMOI_INSTALL_URL") || { error 'Failed to download chezmoi installer.'; exit 1; }
+installer=$(download "$CHEZMOI_INSTALL_URL") || {
+    error 'Failed to download chezmoi installer.'; exit 1
+}
 mkdir -p "$HOME/.local/bin"
 sh -c "$installer" -- -b "$HOME/.local/bin"
-[ -x "$CHEZMOI_BIN" ] || { error 'chezmoi installation failed.'; exit 1; }
+[ -x "$CHEZMOI_BIN" ] || {
+    error 'chezmoi installation failed.'; exit 1
+}
 
 # 既に ~/.local/share/chezmoi が存在する場合, 同じ repo なら update する.
 if [ -e "$DOTFILES_PATH" ] || [ -L "$DOTFILES_PATH" ]; then
@@ -84,7 +88,9 @@ if ! brew_bin >/dev/null; then
     fi
 fi
 
-BREW_BIN=$(brew_bin) || { error 'Homebrew was not found.'; exit 1; }
+BREW_BIN=$(brew_bin) || {
+    error 'Homebrew was not found.'; exit 1
+}
 readonly BREW_BIN
 
 # chezmoi は homebrew で管理する.

@@ -1,6 +1,6 @@
 emulate -L zsh
 
-(( $# >= 2 )) || {
+(($# >= 2)) || {
     print -u2 "usage: ${0:t} TAG FILE..."
     return 2
 }
@@ -10,8 +10,8 @@ local -i ret=0
 shift
 
 for file in "$@"; do
-    [[ "$file" == /* ]] || file="./$file"
-    if [[ ! -f "$file" ]]; then
+    [[ $file == /* ]] || file="./$file"
+    if [[ ! -f $file ]]; then
         print -u2 -r -- "${0:t}: not a regular file: $file"
         ret=1
         continue

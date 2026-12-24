@@ -29,22 +29,22 @@ function install() {
     local symlink_name='' posthook='' args=()
     while [[ $# -gt 0 ]]; do
         case $1 in
-        --)
-            shift
-            break
-            ;;
-        --symlink)
-            symlink_name="${2?}"
-            shift 2
-            ;;
-        --posthook)
-            posthook="${2?}"
-            shift 2
-            ;;
-        *)
-            args+=("$1")
-            shift
-            ;;
+            --)
+                shift
+                break
+                ;;
+            --symlink)
+                symlink_name="${2?}"
+                shift 2
+                ;;
+            --posthook)
+                posthook="${2?}"
+                shift 2
+                ;;
+            *)
+                args+=("$1")
+                shift
+                ;;
         esac
     done
     args+=("$@")

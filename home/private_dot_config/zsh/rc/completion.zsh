@@ -38,7 +38,6 @@ setopt LIST_PACKED
 # 入力文字列が補完候補と完全一致する場合, より長い候補があってもその候補を採用する.
 # setopt REC_EXACT
 
-
 # ==========================================================
 # Completion Styles
 # ==========================================================
@@ -114,7 +113,7 @@ zstyle ':completion:*' verbose true
 zstyle ':completion:*:options' complete-options true
 
 # LS_COLORS を使う. なければ GNU ls 風のデフォルト色を使う.
-if [[ -n "${LS_COLORS-}" ]]; then
+if [[ -n ${LS_COLORS-} ]]; then
     # LS_COLORS の no による文字色が, メニュー補完の選択色にも影響する.
     # ma (選択候補の色) は未指定時に 7 (前景色と背景色の反転) が使われるが,
     # 再描画時に直前の色属性が残り, 上下の移動方向で背景色が変わることがある.

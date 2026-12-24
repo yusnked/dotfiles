@@ -33,7 +33,7 @@ can_install_homebrew() {
             return 0
             ;;
 
-        Linux:x86_64|Linux:aarch64)
+        Linux:x86_64 | Linux:aarch64)
             is_supported_glibc
             ;;
 

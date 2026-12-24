@@ -6,15 +6,15 @@ __bindkey_import_emacs_meta() {
     local -a keylist
 
     # ${1:-^[} にしないのはエディタのハイライトが壊れるため.
-    [[ -z "$prefix" ]] && prefix='^['
+    [[ -z $prefix ]] && prefix='^['
 
     # main のエイリアスを解決し, 実際のキーマップ名を取得する.
-    if [[ "$keymap" == main ]]; then
+    if [[ $keymap == main ]]; then
         # bindkey -lL main の出力例: bindkey -A viins main
         keymap=${$(bindkey -lL main)[3]}
     fi
 
-    [[ "$keymap" == emacs && "$prefix" == '^[' ]] && return
+    [[ $keymap == emacs && $prefix == '^[' ]] && return
 
     # 改行で分割し, ^[[ と ^[O で始まるキーシーケンスを除外する.
     for line in "${(@)${(f)$(bindkey -pM emacs '^[')}:#\"\^\[[[O]*}"; do
@@ -23,7 +23,7 @@ __bindkey_import_emacs_meta() {
         keylist+=("$prefix${${(Q)${line%% *}}#\^\[}" "${line#* }")
     done
 
-    (( $#keylist )) || return 0
+    (($#keylist)) || return 0
 
     bindkey -M "$keymap" "${keylist[@]}"
 }
@@ -32,7 +32,7 @@ __bindkey_register_widgets() {
     emulate -L zsh
 
     local widgets=("$ZDOTDIR"/widgets/*(N.:t)) widget
-    (( $#widgets )) || return 0
+    (($#widgets)) || return 0
 
     autoload -Uz "${widgets[@]}"
     for widget in "${widgets[@]}"; do
@@ -56,19 +56,19 @@ __bindkey_setup() {
     select-word-style shell
 
     bindkey \
-        '^H'   backward-delete-char \
-        '^I'   complete-word \
-        '^Q'   meta-prefix \
-        '^V'   vi-quoted-insert \
-        '^Xh'  _complete_help \
-        '^XH'  _complete_params \
+        '^H' backward-delete-char \
+        '^I' complete-word \
+        '^Q' meta-prefix \
+        '^V' vi-quoted-insert \
+        '^Xh' _complete_help \
+        '^XH' _complete_params \
         '^X^A' expand-absolute-path \
         '^X^E' edit-command-line \
         '^X^M' _complete_migemo \
-        '^X*'  expand-word \
-        '^X?'  _complete_debug \
-        '^[q'  push-line-or-edit \
-        '^[Q'  push-line-or-edit \
+        '^X*' expand-word \
+        '^X?' _complete_debug \
+        '^[q' push-line-or-edit \
+        '^[Q' push-line-or-edit \
         '^[^Q' push-line-or-edit \
         '^[^V' quoted-insert
 
@@ -97,39 +97,39 @@ __bindkey_setup() {
         # accept-and-hold                       補完メニューを閉じずに候補を確定.
         # accept-and-infer-next-history         候補を確定して次の補完を開始.
         bindkey -M menuselect \
-            '^D'  forward-word \
-            '^G'  send-break \
-            '^H'  undo \
-            '^J'  down-history \
-            '^K'  up-history \
-            '^O'  accept-and-hold \
-            '^R'  history-incremental-search-backward \
-            '^S'  history-incremental-search-forward \
-            '^U'  backward-word \
-            '^V'  vi-insert \
-            '^?'  undo \
-            '^['  send-break \
+            '^D' forward-word \
+            '^G' send-break \
+            '^H' undo \
+            '^J' down-history \
+            '^K' up-history \
+            '^O' accept-and-hold \
+            '^R' history-incremental-search-backward \
+            '^S' history-incremental-search-forward \
+            '^U' backward-word \
+            '^V' vi-insert \
+            '^?' undo \
+            '^[' send-break \
             '^[g' beginning-of-history \
             '^[j' vi-forward-blank-word \
             '^[k' vi-backward-blank-word \
             '^[n' vi-forward-blank-word \
             '^[p' vi-backward-blank-word \
             '^[G' end-of-history \
-            '/'   accept-and-infer-next-history
+            '/' accept-and-infer-next-history
 
         # Shift+Tab で補完候補を逆順に選択.
-        if [[ -n "$terminfo[kcbt]" ]]; then
+        if [[ -n $terminfo[kcbt] ]]; then
             bindkey "$terminfo[kcbt]" reverse-menu-complete
         fi
     fi
 
     # Ghostty
-    if [[ "$TERM_PROGRAM" == ghostty ]]; then
+    if [[ $TERM_PROGRAM == ghostty ]]; then
         bindkey \
-            '^[e'  ghostty-screen-edit \
+            '^[e' ghostty-screen-edit \
             '^[^E' ghostty-screen-edit
     fi
 
     # yazi
-    (( $+commands[yazi] )) && bindkey '^Y' yazi-cd-or-pick
+    (($+commands[yazi])) && bindkey '^Y' yazi-cd-or-pick
 }

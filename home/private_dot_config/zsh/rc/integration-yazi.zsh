@@ -1,14 +1,14 @@
 autoload -Uz add-zsh-hook
 
 # プラグイン専用の起動引数がある場合のみ, fd 3 から変数を初期化する.
-if [[ "$1" == --yazi-context ]]; then
+if [[ $1 == --yazi-context ]]; then
     if ! () {
         emulate -L zsh
 
         local payload=''
         {
             # payload の末尾は NUL のため, 末尾の改行が失われる問題は起こらない.
-            payload=$(< /dev/fd/3) || return 1
+            payload=$(</dev/fd/3) || return 1
         } always {
             exec 3<&-
         }
@@ -20,30 +20,30 @@ if [[ "$1" == --yazi-context ]]; then
 
         # s と y の要素数が 5 桁以下の非負整数であり,
         # 最後のフィールドが空であることを検証する.
-        [[ "$selected" == <-> && ${#selected} -le $max_digits &&
-           "$yanked" == <-> && ${#yanked} -le $max_digits && -z "${fields[-1]}" ]] || return 1
+        [[ $selected == <-> && ${#selected} -le $max_digits &&
+            $yanked == <-> && ${#yanked} -le $max_digits && -z ${fields[-1]} ]] || return 1
 
         # フィールド数が正しいかを検証する.
         #
         # フィールドの順序: h H #s #y s d S D y Y
         # ヘッダー4個 + 選択数 * 4 + ヤンク数 * 2 + 終端1個.
-        local -i ns=$(( 10#$selected )) ny=$(( 10#$yanked ))
-        (( ${#fields} == 5 + 4 * ns + 2 * ny )) || return 1
+        local -i ns=$((10#$selected)) ny=$((10#$yanked))
+        ((${#fields} == 5 + 4 * ns + 2 * ny)) || return 1
 
         # 継承した export 属性や既存の型を消してから,
         # 通常のグローバル変数として初期化する.
         builtin unset h H s d S D y Y || return 1
-        builtin typeset -g h="${fields[1]}" H="${fields[2]}" || return 1  # shuck: ignore=C001
+        builtin typeset -g h="${fields[1]}" H="${fields[2]}" || return 1 # shuck: ignore=C001
 
         # Lua 側と同じ順序で, ヘッダー直後から各配列を復元する.
-        typeset -ga s d S D y Y  # shuck: ignore=C001
+        typeset -ga s d S D y Y # shuck: ignore=C001
         local key
         local -i start=5 count
         for key in s d S D y Y; do
             count=$ns
             [[ $key == [yY] ]] && count=$ny
             builtin set -A "$key" "${(@)fields[start,start+count-1]}" || return 1
-            (( start += count ))
+            ((start += count))
         done
     }; then
         print -ru2 -- 'Zsh in Yazi: Invalid context payload.'
@@ -71,12 +71,12 @@ if [[ "$1" == --yazi-context ]]; then
         local -i last
         for key in s y; do
             last=${#${(P)key}}
-            (( last )) || continue
+            ((last)) || continue
             # s の唯一の要素が h と同じ場合は, 重複表示を省略する.
-            if ! [[ "$key" == s && $last -eq 1 && "$h" == "${s[1]}" ]]; then
+            if ! [[ $key == s && $last -eq 1 && $h == "${s[1]}" ]]; then
                 print -ru2 -- "\$${key}[1]=${(DV)${(P)key}[1]}"
             fi
-            (( last > 1 )) && print -ru2 -- "\$${key}[$last]=${(DV)${(P)key}[last]}"
+            ((last > 1)) && print -ru2 -- "\$${key}[$last]=${(DV)${(P)key}[last]}"
         done
         unfunction __yazi_show_context
     }

@@ -18,20 +18,20 @@ function rename_without_ext() {
     fi
 }
 
-if [[ $(uname -s) != 'Darwin' ]] && ! which xsel &> /dev/null; then
+if [[ $(uname -s) != 'Darwin' ]] && ! which xsel &>/dev/null; then
     echo 'Error: xsel not installed' >&2
     exit 1
 fi
 
 readonly start_number=${1:-1}
-if ! (( start_number >= 0 )); then
-    echo 'Error: need $1 >= 0' >&2  # shuck: ignore=C005
+if ! ((start_number >= 0)); then
+    echo 'Error: need $1 >= 0' >&2 # shuck: ignore=C005
     exit 1
 fi
 
 readonly regex=${2:-.\*}
 
-files=( $(get_sorted_files) )
+files=($(get_sorted_files))
 readonly last_number=$((${#files[*]} + start_number))
 count=$start_number
 for file in "${files[@]}"; do
@@ -39,7 +39,7 @@ for file in "${files[@]}"; do
     count=$((count + 1))
 done
 
-files=( $(get_sorted_files) )
+files=($(get_sorted_files))
 if [[ $(uname -s) == Darwin ]]; then
     readonly clipboard="$(pbpaste)"
 else
@@ -55,4 +55,3 @@ for file in "${files[@]}"; do
     without_prefix="${file#./"$uniq_prefix"}"
     mv "$file" "${clipboard}${without_prefix}"
 done
-

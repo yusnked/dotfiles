@@ -6,7 +6,7 @@ emulate -L zsh
 builtin zmodload zsh/system || return 1
 
 # TTY への FD を確保する.
-if (( ! $+_terminal_title_fd )); then
+if ((! $+_terminal_title_fd)); then
     typeset -gi _terminal_title_fd
     builtin sysopen -o cloexec -wu _terminal_title_fd -- "$TTY" || {
         unset _terminal_title_fd
@@ -19,7 +19,7 @@ typeset -gi _terminal_title_enabled=0
 autoload -Uz add-zsh-hook
 
 _terminal_title_set() {
-    builtin print -rnu $_terminal_title_fd $'\e]2;'"${1//[[:cntrl:]]}"$'\a'
+    builtin print -rnu $_terminal_title_fd $'\e]2;'"${1//[[:cntrl:]]/}"$'\a'
 }
 
 _terminal_title_cwd() {
@@ -50,7 +50,7 @@ _terminal_title() {
     emulate -L zsh
 
     local cmd="$1"
-    (( $# )) && shift
+    (($#)) && shift
 
     case "$cmd" in
         enable)

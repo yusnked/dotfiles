@@ -1,8 +1,8 @@
 emulate -L zsh
 
-[[ -z "$1" ]] && printf 'mkcd: missing operand.\n' >&2 && return 1
+[[ -z $1 ]] && printf 'mkcd: missing operand.\n' >&2 && return 1
 local dir="$1"
-[[ "$dir" == /* ]] || dir="./$dir"
+[[ $dir == /* ]] || dir="./$dir"
 
 command mkdir -p -- "$dir" && builtin cd -- "$dir"
 

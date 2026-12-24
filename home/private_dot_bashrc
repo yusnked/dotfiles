@@ -22,7 +22,7 @@ __path_add_remove_duplicates() {
 }
 
 path-add() {
-    if (( $# == 0 )); then
+    if (($# == 0)); then
         cat <<'EOF'
 Usage: path-add [options] path1 [[options] path2 ...]
 
@@ -42,10 +42,10 @@ EOF
     local __check_exists=1 __method=prepend __target=PATH
     local __path __value __parse_options=1
 
-    while (( $# )); do
-        if (( __parse_options )); then
+    while (($#)); do
+        if ((__parse_options)); then
             case $1 in
-                -e|-E|--check-exists|--no-check-exists)
+                -e | -E | --check-exists | --no-check-exists)
                     # ショートオプションは nocasematch の影響を受けない [ ] で比較する.
                     if [ "$1" = -E ] || [[ $1 == --no-check-exists ]]; then
                         __check_exists=0
@@ -55,8 +55,8 @@ EOF
                     shift
                     continue
                     ;;
-                -m|--method)
-                    if (( $# < 2 )) || [[ $2 != prepend && $2 != append ]]; then
+                -m | --method)
+                    if (($# < 2)) || [[ $2 != prepend && $2 != append ]]; then
                         printf 'path-add: invalid method: %s\n' "${2:-}" >&2
                         return 1
                     fi
@@ -64,8 +64,8 @@ EOF
                     shift 2
                     continue
                     ;;
-                -t|--target)
-                    if (( $# < 2 )) || [[ ! $2 =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]]; then
+                -t | --target)
+                    if (($# < 2)) || [[ ! $2 =~ ^[a-zA-Z_][a-zA-Z0-9_]*$ ]]; then
                         printf 'path-add: invalid target: %s\n' "${2:-}" >&2
                         return 1
                     fi
@@ -89,7 +89,7 @@ EOF
         shift
 
         [[ -z $__path || $__path == *:* ]] && continue
-        (( __check_exists )) && [[ ! -d $__path ]] && continue
+        ((__check_exists)) && [[ ! -d $__path ]] && continue
 
         # 重複検索用に両端に : をつける. target が空なら : 1つのみを代入する.
         __value=${!__target-}
@@ -103,7 +103,7 @@ EOF
         # 空エントリを保持するため, 追加する方と逆側の端の : だけ削除する.
         case $__method in
             prepend) __value="$__path${__value%:}" ;;
-            append)  __value="${__value#:}$__path" ;;
+            append) __value="${__value#:}$__path" ;;
         esac
 
         printf -v "$__target" '%s' "$__value"
@@ -127,7 +127,7 @@ if [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
 elif [[ -x /opt/homebrew/bin/brew ]]; then
     export HOMEBREW_PREFIX="/opt/homebrew"
 fi
-if [[ -n "$HOMEBREW_PREFIX" ]]; then
+if [[ -n $HOMEBREW_PREFIX ]]; then
     path-add "$HOMEBREW_PREFIX/sbin" "$HOMEBREW_PREFIX/bin"
     path-add "$HOMEBREW_PREFIX/opt/ffmpeg-full/bin"
 
@@ -147,9 +147,9 @@ export DOTS_OS="${DOTS_OS:-$(uname -s)}"
 case $- in *i*) ;; *) return ;; esac
 
 # Ghostty シェル統合 (できるだけ先頭で読み込む).
-if [[ -n "${GHOSTTY_RESOURCES_DIR-}" && -z "${__dots_ghostty_loaded-}" ]]; then
+if [[ -n ${GHOSTTY_RESOURCES_DIR-} && -z ${__dots_ghostty_loaded-} ]]; then
     __dots_ghostty_integration="$GHOSTTY_RESOURCES_DIR/shell-integration/bash/ghostty.bash"
-    if [[ -r "$__dots_ghostty_integration" ]] && builtin source "$__dots_ghostty_integration"; then
+    if [[ -r $__dots_ghostty_integration ]] && builtin source "$__dots_ghostty_integration"; then
         __dots_ghostty_loaded=1
     fi
     unset __dots_ghostty_integration
@@ -163,7 +163,7 @@ if command -v nvim >/dev/null; then
     export MANPAGER='nvim +Man!'
     export MANWIDTH=999
 else
-    if command -v vim >/dev/null ; then
+    if command -v vim >/dev/null; then
         export EDITOR=vim
     else
         export EDITOR=vi
@@ -299,9 +299,9 @@ command -v mise >/dev/null && eval "$(mise activate bash)"
 # Aliases & Functions
 # ====================================================================
 mkcd() {
-    [[ -z "$1" ]] && printf 'mkcd: missing operand.\n' >&2 && return 1
+    [[ -z $1 ]] && printf 'mkcd: missing operand.\n' >&2 && return 1
     local dir="$1"
-    [[ "$dir" == /* ]] || dir="./$dir"
+    [[ $dir == /* ]] || dir="./$dir"
 
     command mkdir -p -- "$dir" && builtin cd -- "$dir" || return
 }
@@ -311,7 +311,7 @@ cdr() {
     root=$(git rev-parse --show-toplevel 2>/dev/null) || root=$HOME
     dir="${root}${1:+/$1}"
 
-    if [[ -d "$dir" && -x "$dir" ]]; then
+    if [[ -d $dir && -x $dir ]]; then
         builtin cd -- "$dir" || return
     else
         printf 'cdr: cannot change directory: %s\n' "$dir" >&2
@@ -323,13 +323,13 @@ cdr() {
 if command -v chezmoi >/dev/null; then
     alias chezmoi-reset-once='chezmoi state delete-bucket --bucket=scriptState'
 
-    chezmoi-toggle () {
+    chezmoi-toggle() {
         local dir
         dir="$(chezmoi target-path "$PWD" 2>/dev/null || chezmoi source-path "$PWD" 2>/dev/null)"
 
-        if [[ -d "$dir" && -x "$dir" ]]; then
+        if [[ -d $dir && -x $dir ]]; then
             builtin cd -- "$dir" || return
-        elif [[ "$PWD" == "$HOME" ]]; then
+        elif [[ $PWD == "$HOME" ]]; then
             builtin cd -- "$(chezmoi source-path)" || return
         else
             printf 'chezmoi-toggle: not in a chezmoi-managed directory.\n' >&2
@@ -362,7 +362,7 @@ if command -v nvim >/dev/null; then
         view='nvim -R'
 fi
 
-if [[ "$DOTS_OS" == Linux ]]; then
+if [[ $DOTS_OS == Linux ]]; then
     if [[ -x "$HOME/.local/bin/cbcopy" && -x "$HOME/.local/bin/cbpaste" ]]; then
         alias pbcopy='cbcopy' pbpaste='cbpaste'
     fi
