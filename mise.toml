@@ -6,6 +6,7 @@ shuck = "aqua:ewhauser/shuck"
 
 [tools]
 lua-language-server = "3"
+shfmt = "3"
 shuck = "latest"
 stylua = "2"
 tombi = "1"

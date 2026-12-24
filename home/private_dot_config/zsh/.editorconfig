@@ -1,0 +1,6 @@
+# shfmt
+[/dot_{zprofile,zshrc}]
+language_dialect = zsh
+
+[{functions,exact_widgets,completions}/**]
+language_dialect = zsh

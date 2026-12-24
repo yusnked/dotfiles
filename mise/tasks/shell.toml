@@ -1,17 +1,27 @@
 ["_shell"]
 hide = true
-# 拡張子やシバンがどちらも無い場合, 対象に含まれないため明示的に含める.
 run = '''
 shell()
 {
+  # *.sh.tmpl は下に明記したものだけを lint の対象にする.
+  # --extend-exclude で除外しても, 直接パスを渡したファイルは対象になる.
+  if [ "$1" = shuck ]; then
+    set -- "$@" --extend-exclude '*.sh.tmpl'
+  fi
+
   printf '+ %s\n' "$*" >&2
-  "$@" . \
+
+  # 拡張子やシバンがどちらも無い場合, 対象に含まれないため明示的に含める.
+  # *.sh.tmpl で lint と format の対象にするものはここで直接指定する.
+  "$@" -- . \
     home/private_dot_bash* \
     home/private_dot_zshenv \
     home/private_dot_config/zsh/dot_z* \
     home/private_dot_config/zsh/functions/* \
     home/private_dot_config/zsh/exact_widgets/* \
-    home/private_dot_config/zsh/completions/*
+    home/private_dot_config/zsh/completions/* \
+    home/.chezmoiscripts/linux/run_onchange_before_configure_ubuntu.sh.tmpl \
+    home/private_dot_config/yazi/run_onchange_after_install-packages.sh.tmpl
 }
 shell
 '''
@@ -19,6 +29,15 @@ shell
 ["lint:shell"]
 description = "Lint shell scripts"
 run = { task = "_shell shuck check" }
+
+["format:shell"]
+description = "Format shell scripts"
+run = { task = "_shell shfmt --write" }
+
+["check:shell"]
+description = "Check shell scripts"
+depends = ["lint:shell"]
+run = { task = "_shell shfmt --diff" }
 
 # Shuck は lint のみ使用する. v0.2.13 で確認した以下の問題が解消されたら format の導入を再検討する.
 # - mlcut: indent-style = "space" で <<-END の本文と終端にスペースが入り, Bash が終端を認識できない.
@@ -35,7 +54,7 @@ run = { task = "_shell shuck check" }
 # description = "Format shell scripts"
 # run = { task = "_shell shuck format" }
 
-["check:shell"]
-description = "Check shell scripts"
-depends = ["lint:shell"]
+# ["check:shell"]
+# description = "Check shell scripts"
+# depends = ["lint:shell"]
 # run = { task = "_shell shuck format --check --diff" }

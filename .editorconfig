@@ -9,3 +9,14 @@ trim_trailing_whitespace = true
 
 [*.toml]
 indent_size = 2
+
+# shfmt
+[home/private_dot_{bash_profile,bashrc}]
+language_dialect = bash
+
+[home/private_dot_zshenv]
+language_dialect = zsh
+
+[[shell]]
+case_indent = true
+simplify = true
