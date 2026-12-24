@@ -13,6 +13,9 @@
 
 ---@type table<string, self.lsp.Spec>
 return {
+    basedpyright = {
+        filetypes = { 'python' },
+    },
     lua_ls = {
         filetypes = { 'lua' },
         on_attach = function(client)
@@ -31,17 +34,21 @@ return {
             },
         },
     },
-    stylua = {
-        filetypes = { 'lua' },
+    ruff = {
+        filetypes = { 'python' },
         features = {
             format_on_write = true,
         },
     },
-    basedpyright = {
-        filetypes = { 'python' },
+    shuck = {
+        filetypes = { 'sh', 'zsh' },
+        on_attach = function(client)
+            client.server_capabilities.documentFormattingProvider = false
+            client.server_capabilities.documentRangeFormattingProvider = false
+        end,
     },
-    ruff = {
-        filetypes = { 'python' },
+    stylua = {
+        filetypes = { 'lua' },
         features = {
             format_on_write = true,
         },
