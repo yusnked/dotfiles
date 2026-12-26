@@ -1,7 +1,7 @@
 -- require('lazy')
 -- require('flash')
 
-local keydesc = require('plugins.util.keydesc')
+local with_map = require('plugins.util.with_map')
 
 ---@type LazySpec[]
 return {
@@ -26,7 +26,7 @@ return {
     },
     {
         'monaqa/dial.nvim',
-        keys = keydesc.lazy {
+        keys = {
             { '<C-a>', mode = { 'n', 'x' }, desc = 'Increment (dial)' },
             { '<C-x>', mode = { 'n', 'x' }, desc = 'Decrement (dial)' },
             { 'g<C-a>', desc = 'Increment additive repeat (dial)' },
@@ -36,11 +36,11 @@ return {
             { '<leader><C-a>', mode = { 'n', 'x' }, desc = 'Toggle case: snake ↔ camel (dial)' },
             { '<leader><C-x>', mode = { 'n', 'x' }, desc = 'Toggle case: snake ↔ kebab (dial)' },
         },
-        config = function() require('plugins.config.dial').config() end,
+        config = with_map(function(map) require('plugins.config.dial').config(map) end),
     },
     {
         'gbprod/substitute.nvim',
-        keys = keydesc.lazy {
+        keys = {
             { '<leader>s', desc = 'Substitute (operator)' },
             { '<leader>ss', desc = 'Substitute line' },
             { '<leader>S', desc = 'Substitute to EOL' },
@@ -49,7 +49,7 @@ return {
             { '<leader>sxx', desc = 'Exchange line' },
             { 'X', mode = 'x', desc = 'Exchange selection' },
         },
-        config = function() require('plugins.config.substitute').config() end,
+        config = with_map(function(map) require('plugins.config.substitute').config(map) end),
     },
     {
         'folke/flash.nvim',
@@ -71,11 +71,11 @@ return {
     },
     {
         'chrisgrieser/nvim-various-textobjs',
-        keys = keydesc.lazy {
+        keys = {
             { 'iS', mode = { 'o', 'x' }, desc = 'inner subword' },
             { 'aS', mode = { 'o', 'x' }, desc = 'subword' },
         },
-        config = function() require('plugins.config.various-textobjs').config() end,
+        config = with_map(function(map) require('plugins.config.various-textobjs').config(map) end),
     },
     {
         'windwp/nvim-autopairs',

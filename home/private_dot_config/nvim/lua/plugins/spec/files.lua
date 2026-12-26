@@ -1,6 +1,6 @@
 -- require('lazy')
 
-local keydesc = require('plugins.util.keydesc')
+local with_map = require('plugins.util.with_map')
 
 ---@type LazySpec[]
 return {
@@ -49,11 +49,11 @@ return {
     {
         'FylerOrg/fyler.nvim',
         dependencies = { 'nvim-mini/mini.icons' },
-        keys = keydesc.lazy {
+        keys = {
             { '<leader>e', desc = 'Open or focus the leftmost finder (fyler)' },
             { '<leader>E', desc = 'Close the leftmost finder (fyler)' },
         },
         cmd = 'Fyler',
-        config = function() require('plugins.config.fyler').config() end,
+        config = with_map(function(map) require('plugins.config.fyler').config(map) end),
     },
 }

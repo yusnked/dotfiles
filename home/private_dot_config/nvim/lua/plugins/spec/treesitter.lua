@@ -1,6 +1,6 @@
 -- require('lazy')
 
-local keydesc = require('plugins.util.keydesc')
+local with_map = require('plugins.util.with_map')
 
 ---@type LazySpec[]
 return {
@@ -81,12 +81,12 @@ return {
     },
     {
         'Wansmer/treesj',
-        keys = keydesc.lazy { { 'J', desc = 'TreeSJ toggle; fallback to native J' } },
-        config = function()
+        keys = { { 'J', desc = 'TreeSJ toggle; fallback to native J' } },
+        config = with_map(function(map)
             -- treesj の対応言語テーブル.
             local presets = require('treesj.langs').presets
 
-            keydesc.set('n', 'J', function()
+            map('n', 'J', function()
                 local parser = vim.treesitter.get_parser()
                 if parser and presets[parser:lang()] then
                     require('treesj').toggle()
@@ -94,6 +94,6 @@ return {
                     vim.cmd(('normal! %dJ'):format(vim.v.count1))
                 end
             end)
-        end,
+        end),
     },
 }

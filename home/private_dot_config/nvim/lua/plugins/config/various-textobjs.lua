@@ -1,10 +1,8 @@
 local M = {}
 
-local keydesc = require('plugins.util.keydesc')
-
-M.config = function()
+---@param map plugins.Keymap
+function M.config(map)
     local vt = require('various-textobjs')
-    local map = keydesc.set
 
     map({ 'o', 'x' }, 'iS', function() vt.subword('inner') end)
     map({ 'o', 'x' }, 'aS', function() vt.subword('outer') end)

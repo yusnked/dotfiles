@@ -6,13 +6,13 @@ local fyler = require('fyler')
 ---@module 'fyler.finder'
 local fyler_finder = fyler.import('fyler.finder')
 
-local map = require('plugins.util.keydesc').set
-
+---@return integer
 local function fyler_width()
     return math.min(35, math.max(20, math.floor(vim.o.columns * 0.25)))
 end
 
 ---@param self fyler.Finder
+---@return string?
 local function get_cursor_path(self)
     local entry = fyler_finder.parse_cursor_line(self)
     if not entry then return end
@@ -20,7 +20,8 @@ local function get_cursor_path(self)
     return entry.path
 end
 
-function M.config()
+---@param map plugins.Keymap
+function M.config(map)
     ---@type fyler.Mapping
     local map_disabled = { disabled = true }
     ---@type fyler.Mapping

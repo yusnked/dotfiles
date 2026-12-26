@@ -1,8 +1,7 @@
 local M = {}
 
-local keydesc = require('plugins.util.keydesc')
-
-M.config = function()
+---@param map plugins.Keymap
+function M.config(map)
     local config = require('dial.config')
     local augend = require('dial.augend')
     local default_augend = {
@@ -50,19 +49,18 @@ M.config = function()
     }
 
     local dial_map = require('dial.map')
-    local keymap = keydesc.set
-    keymap('n', '<C-a>', dial_map.inc_normal())
-    keymap('n', '<C-x>', dial_map.dec_normal())
-    keymap('x', '<C-a>', dial_map.inc_visual())
-    keymap('x', '<C-x>', dial_map.dec_visual())
-    keymap('n', 'g<C-a>', dial_map.inc_gnormal())
-    keymap('n', 'g<C-x>', dial_map.dec_gnormal())
-    keymap('x', 'g<C-a>', dial_map.inc_gvisual())
-    keymap('x', 'g<C-x>', dial_map.dec_gvisual())
-    keymap('n', '<leader><C-a>', dial_map.inc_normal('case_a'))
-    keymap('n', '<leader><C-x>', dial_map.dec_normal('case_x'))
-    keymap('x', '<leader><C-a>', dial_map.inc_visual('case_a'))
-    keymap('x', '<leader><C-x>', dial_map.dec_visual('case_x'))
+    map('n', '<C-a>', dial_map.inc_normal())
+    map('n', '<C-x>', dial_map.dec_normal())
+    map('x', '<C-a>', dial_map.inc_visual())
+    map('x', '<C-x>', dial_map.dec_visual())
+    map('n', 'g<C-a>', dial_map.inc_gnormal())
+    map('n', 'g<C-x>', dial_map.dec_gnormal())
+    map('x', 'g<C-a>', dial_map.inc_gvisual())
+    map('x', 'g<C-x>', dial_map.dec_gvisual())
+    map('n', '<leader><C-a>', dial_map.inc_normal('case_a'))
+    map('n', '<leader><C-x>', dial_map.dec_normal('case_x'))
+    map('x', '<leader><C-a>', dial_map.inc_visual('case_a'))
+    map('x', '<leader><C-x>', dial_map.dec_visual('case_x'))
 end
 
 return M
