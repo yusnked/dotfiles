@@ -11,7 +11,6 @@ return {
         opts = {
             indent = {},
             notifier = {},
-            picker = {},
         },
         keys = {
             { '<leader><space>', function() Snacks.picker.smart() end, desc = 'Smart Find Files' },
@@ -22,6 +21,16 @@ return {
             { '<leader>;', function() Snacks.picker() end, desc = 'Snacks all pickers' },
         },
         init = function()
+            -- picker の設定一式はキー操作か vim.ui.select の初回呼び出しまで読まない.
+            vim.api.nvim_create_autocmd('UIEnter', {
+                group = vim.api.nvim_create_augroup('plugins.snacks.select'),
+                once = true,
+                callback = function()
+                    ---@diagnostic disable-next-line: duplicate-set-field
+                    vim.ui.select = function(...) return Snacks.picker.select(...) end
+                end,
+            })
+
             do -- :bd をウィンドウレイアウトを崩さない :Bd に置き換え.
                 local function resolve_buf(arg)
                     local bufnr = tonumber(arg)
