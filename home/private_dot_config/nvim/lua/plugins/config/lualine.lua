@@ -171,7 +171,8 @@ function M.config()
             lualine_a = { sep_component(sep_left_hard), 'mode' },
             lualine_b = { function() return selection_count end, 'searchcount' },
             lualine_c = {},
-            lualine_x = { 'lsp_status' },
+            -- vim.lsp が未ロードの場合, ステータスラインの描画だけで読み込まれないようにする.
+            lualine_x = { { 'lsp_status', cond = function() return package.loaded['vim.lsp'] ~= nil end } },
             lualine_y = { 'branch' },
             lualine_z = {
                 { function() return statusline_abbrev_cwd end, separator = '' },

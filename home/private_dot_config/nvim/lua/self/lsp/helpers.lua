@@ -6,37 +6,6 @@ function M.notify(msg, level)
     vim.notify(msg, vim.log.levels[level], { title = 'self.lsp' })
 end
 
----@param specs table<string, self.lsp.Spec>
----@return table<string, string[]> ft_to_lsp_names
-function M.index_by_filetype(specs)
-    local ft_to_lsp_names = vim.defaulttable(function() return {} end)
-    for lsp_name, spec in pairs(specs) do
-        for _, filetype in ipairs(spec.filetypes) do
-            table.insert(ft_to_lsp_names[filetype], lsp_name)
-        end
-    end
-
-    setmetatable(ft_to_lsp_names, nil)
-    return ft_to_lsp_names
-end
-
----@type table<string, boolean>
-local done_filetypes = {}
-
---- 対象バッファがロードされていて filetype が変わっていない状態で,
---- その filetype が初めて渡されたときに true を返す.
----@param buf integer
----@param filetype string
----@return boolean
-function M.should_enable(buf, filetype)
-    if done_filetypes[filetype] or not vim.api.nvim_buf_is_loaded(buf) or vim.bo[buf].filetype ~= filetype then
-        return false
-    end
-
-    done_filetypes[filetype] = true
-    return true
-end
-
 ---@type table<integer, table<integer, integer>>
 local augroups = vim.defaulttable(function() return {} end)
 

@@ -1,38 +1,30 @@
-local enable_augroup = vim.api.nvim_create_augroup('self.lsp.enable')
+---@type table<string, string[]>? (key: filetype, value: lsp_names)
+local pending
 
 vim.api.nvim_create_autocmd('FileType', {
-    group = enable_augroup,
-    once = true,
-    callback = function(initial_ctx)
-        local enable = require('self.lsp.enable')
-        local helpers = require('self.lsp.helpers')
+    group = vim.api.nvim_create_augroup('self.lsp.enable'),
+    callback = function(ctx)
+        if not pending then
+            pending = {}
+            for name, spec in pairs(require('self.lsp.specs')) do
+                for _, ft in ipairs(spec.filetypes) do
+                    pending[ft] = pending[ft] or {}
+                    table.insert(pending[ft], name)
+                end
+            end
+        end
 
-        local lsp_specs = require('self.lsp.specs')
-        local ft_to_lsp_names = helpers.index_by_filetype(lsp_specs)
+        local buf, ft = ctx.buf, ctx.match
+        if not pending[ft] then return end
 
         vim.schedule(function()
-            local buf = initial_ctx.buf
-            local filetype = initial_ctx.match
+            -- 別バッファの予約が先に有効化した場合や, FileType が変わった場合は何もしない.
+            local names = pending[ft]
+            if not names or not vim.api.nvim_buf_is_loaded(buf) or vim.bo[buf].filetype ~= ft then return end
 
-            if ft_to_lsp_names[filetype] and helpers.should_enable(buf, filetype) then
-                enable.for_filetype(filetype, lsp_specs, ft_to_lsp_names)
-            end
+            pending[ft] = nil
+            require('self.lsp.enable').run(names)
         end)
-
-        vim.api.nvim_create_autocmd('FileType', {
-            group = enable_augroup,
-            pattern = vim.tbl_keys(ft_to_lsp_names),
-            callback = function(ctx)
-                vim.schedule(function()
-                    local buf = ctx.buf
-                    local filetype = ctx.match
-
-                    if helpers.should_enable(buf, filetype) then
-                        enable.for_filetype(filetype, lsp_specs, ft_to_lsp_names)
-                    end
-                end)
-            end,
-        })
     end,
 })
 

@@ -97,15 +97,11 @@ local function request_install(lsp_names, lsp_specs)
     end
 end
 
----@param filetype string
----@param lsp_specs table<string, self.lsp.Spec>
----@param ft_to_lsp_names table<string, string[]>
-function M.for_filetype(filetype, lsp_specs, ft_to_lsp_names)
-    local lsp_names = ft_to_lsp_names[filetype]
-
-    enable(lsp_names, lsp_specs)
-
-    request_install(lsp_names, lsp_specs)
+---@param lsp_names string[]
+function M.run(lsp_names)
+    local specs = require('self.lsp.specs')
+    enable(lsp_names, specs)
+    request_install(lsp_names, specs)
 end
 
 return M
