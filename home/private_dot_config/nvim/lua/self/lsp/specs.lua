@@ -18,11 +18,9 @@ return {
     },
     lua_ls = {
         filetypes = { 'lua' },
-        on_attach = function(client)
-            -- Neovim のフォーマット対象から LuaLS を除外する.
-            client.server_capabilities.documentFormattingProvider = false
-            client.server_capabilities.documentRangeFormattingProvider = false
-        end,
+        features = {
+            format = 'disable',
+        },
         config = {
             settings = {
                 Lua = {
@@ -37,26 +35,25 @@ return {
     ruff = {
         filetypes = { 'python' },
         features = {
-            format_on_write = true,
+            format = 'on_write',
         },
     },
     shuck = {
         filetypes = { 'sh', 'zsh' },
-        on_attach = function(client)
-            client.server_capabilities.documentFormattingProvider = false
-            client.server_capabilities.documentRangeFormattingProvider = false
-        end,
+        features = {
+            format = 'disable',
+        },
     },
     stylua = {
         filetypes = { 'lua' },
         features = {
-            format_on_write = true,
+            format = 'on_write',
         },
     },
     tombi = {
         filetypes = { 'toml' },
         features = {
-            format_on_write = true,
+            format = 'on_write',
         },
     },
 }
