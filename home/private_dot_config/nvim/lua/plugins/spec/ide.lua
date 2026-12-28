@@ -61,17 +61,25 @@ return {
     },
     {
         'saghen/blink.cmp',
-        dependencies = { 'rafamadriz/friendly-snippets' },
         version = '1.*',
-        -- LSP Capabilities を設定するので vim.lsp.enable の前に読み込む必要あり.
-        event = { 'InsertEnter', 'CmdlineEnter', 'User LspEnablePre' },
-        main = 'blink.cmp',
-        opts = function()
-            vim.o.wildmenu = false
-            return require('plugins.config.blink').opts
+        -- blink が LSP Capabilities を登録するため, vim.lsp.enable の前に読み込む.
+        -- setup は実行しなくても登録されるため, 必要になるまで遅延させる.
+        event = 'User LspEnablePre',
+        init = function()
+            vim.api.nvim_create_autocmd({ 'InsertEnter', 'CmdlineEnter' }, {
+                group = vim.api.nvim_create_augroup('plugins.blink.setup'),
+                callback = function()
+                    local cmp = require('blink.cmp')
+                    vim.o.wildmenu = false
+                    cmp.setup(require('plugins.config.blink').opts)
+                    return true
+                end,
+                desc = 'Initialize completion on first input',
+            })
         end,
     },
     {
         'rafamadriz/friendly-snippets',
+        event = { 'InsertEnter', 'CmdlineEnter' },
     },
 }
