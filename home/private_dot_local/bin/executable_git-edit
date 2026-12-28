@@ -1,40 +1,76 @@
 #!/usr/bin/env bash
+
+# 変更があるファイルを EDITOR で開く (Bash 3.2+).
+
 set -euo pipefail
 
 usage() {
     cat <<'EOF'
-Usage: git edit [--staged | --unstaged]
+Usage: git edit [--staged | --unstaged] [--] [dir]
 
-Open changed files in the editor specified by $VISUAL or $EDITOR.
-Falls back to vi if neither is set.
+Open changed files with $VISUAL, $EDITOR, or vi, in that order.
 
-Options:
-  --staged     Open only staged files.
+  --staged     Open staged files only.
   --unstaged   Open unstaged and untracked files.
   -h, --help   Show this help.
 
-With no option, staged, unstaged, and untracked files are opened.
-Ignored and deleted files are excluded.
+By default, open all changes in the repository, including untracked files.
+Ignored and deleted files are excluded. Use dir to limit the search.
 EOF
 }
 
-mode=all
+die() {
+    printf 'git edit: %s\n' "$2" >&2
+    exit "$1"
+}
 
-while (($# > 0)); do
-    case "$1" in
-        --staged)
-            if [[ $mode != all ]]; then
-                printf 'git edit: --staged and --unstaged are mutually exclusive\n' >&2
-                exit 2
+set_dir() {
+    [[ -n $1 ]] || die 2 'empty directory argument'
+    [[ -z $dir ]] || die 2 'too many arguments'
+    dir=$1
+}
+
+changed_files() {
+    git -C "$root" diff --name-only --diff-filter=d -z "$@" -- "$pathspec"
+}
+
+list_files() {
+    case "$mode" in
+        staged) changed_files --cached ;;
+        unstaged) changed_files ;;
+        all)
+            if git -C "$root" rev-parse --verify --quiet HEAD >/dev/null; then
+                changed_files HEAD
+            else
+                [[ $? == 1 ]] || die 1 'cannot resolve HEAD'
+                # 初回コミット前は HEAD がないため, 変更を分けて取得する.
+                changed_files --cached
+                changed_files
             fi
-            mode=staged
             ;;
-        --unstaged)
-            if [[ $mode != all ]]; then
-                printf 'git edit: --staged and --unstaged are mutually exclusive\n' >&2
-                exit 2
-            fi
-            mode=unstaged
+    esac
+
+    if [[ $mode != staged ]]; then
+        git -C "$root" ls-files --others --exclude-standard -z -- "$pathspec"
+    fi
+}
+
+already_added() {
+    local i
+    # Bash 3.2 の nounset で空配列を展開しないよう, 添字で調べる.
+    for ((i = 0; i < ${#files[@]}; i++)); do
+        [[ ${files[i]} == "$1" ]] && return 0
+    done
+    return 1
+}
+
+mode=all
+dir=''
+while (($#)); do
+    case "$1" in
+        --staged | --unstaged)
+            [[ $mode == all ]] || die 2 'choose only one mode'
+            mode=${1#--}
             ;;
         -h | --help)
             usage
@@ -44,119 +80,38 @@ while (($# > 0)); do
             shift
             break
             ;;
-        -*)
-            printf 'git edit: unknown option: %s\n' "$1" >&2
-            printf 'Try "git edit --help" for more information.\n' >&2
-            exit 2
-            ;;
-        *)
-            printf 'git edit: unexpected argument: %s\n' "$1" >&2
-            printf 'Try "git edit --help" for more information.\n' >&2
-            exit 2
-            ;;
+        -*) die 2 "unknown option: $1 (try --help)" ;;
+        *) set_dir "$1" ;;
     esac
-
     shift
 done
 
-root=$(git rev-parse --show-toplevel 2>/dev/null) || {
-    printf 'git edit: not inside a Git work tree\n' >&2
-    exit 1
-}
+for arg in "$@"; do
+    set_dir "$arg"
+done
 
+root=$(git rev-parse --show-toplevel 2>/dev/null) || die 1 'not in a Git work tree'
+
+# Git はリポジトリのルートで実行し, 指定されたパスは文字どおりに扱う.
+pathspec=.
+if [[ -n $dir ]]; then
+    [[ -d $dir ]] || die 1 "not a directory: $dir"
+    dir=$(realpath -- "$dir")
+    [[ $dir == "$root" || $dir == "${root%/}/"* ]] || die 1 "outside repository: $dir"
+    pathspec=":(literal)$dir"
+fi
+
+# Git が失敗した場合は, 一部のファイルだけでエディタを起動しない.
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+list_files >"$tmp"
+
+# 改行を含むファイル名を保ち, 最初に出現した順に開く.
 files=()
+while IFS= read -r -d '' file; do
+    path="$root/$file"
+    already_added "$path" || files+=("$path")
+done <"$tmp"
 
-add_files() {
-    while IFS= read -r -d '' file; do
-        local path="$root/$file"
-        local duplicate=false
-        local existing
-
-        # Multiple Git queries can report the same file, especially before
-        # the repository has its first commit.
-        for existing in "${files[@]}"; do
-            if [[ $existing == "$path" ]]; then
-                duplicate=true
-                break
-            fi
-        done
-
-        if [[ $duplicate == false ]]; then
-            files+=("$path")
-        fi
-    done
-}
-
-case "$mode" in
-    all)
-        if git -C "$root" rev-parse --verify HEAD >/dev/null 2>&1; then
-            # Changes to tracked files relative to HEAD.
-            # This includes both staged and unstaged changes.
-            add_files < <(
-                git -C "$root" diff \
-                    --name-only \
-                    --diff-filter=ACMRTUXB \
-                    -z \
-                    HEAD
-            )
-        else
-            # There is no HEAD before the first commit, so staged and
-            # unstaged changes need to be collected separately.
-            add_files < <(
-                git -C "$root" diff \
-                    --cached \
-                    --name-only \
-                    --diff-filter=ACMRTUXB \
-                    -z
-            )
-
-            add_files < <(
-                git -C "$root" diff \
-                    --name-only \
-                    --diff-filter=ACMRTUXB \
-                    -z
-            )
-        fi
-
-        # Untracked files, excluding ignored files.
-        add_files < <(
-            git -C "$root" ls-files \
-                --others \
-                --exclude-standard \
-                -z
-        )
-        ;;
-
-    unstaged)
-        # Changes between the index and working tree.
-        add_files < <(
-            git -C "$root" diff \
-                --name-only \
-                --diff-filter=ACMRTUXB \
-                -z
-        )
-
-        # Untracked files are also unstaged in the practical sense.
-        add_files < <(
-            git -C "$root" ls-files \
-                --others \
-                --exclude-standard \
-                -z
-        )
-        ;;
-
-    staged)
-        # Changes between HEAD and the index.
-        add_files < <(
-            git -C "$root" diff \
-                --cached \
-                --name-only \
-                --diff-filter=ACMRTUXB \
-                -z
-        )
-        ;;
-esac
-
-((${#files[@]} > 0)) || exit 0
-
+((${#files[@]})) || exit 0
 ${VISUAL:-${EDITOR:-vi}} -- "${files[@]}"
