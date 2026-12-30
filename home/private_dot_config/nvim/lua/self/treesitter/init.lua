@@ -3,8 +3,6 @@
 
 local ts_max_buf_size = 2 * 1024 * 1024 -- 2MiB
 
-local install_dir = vim.fn.stdpath('data') .. '/site'
-
 ---@param ts_specs table<string, self.treesitter.Spec>
 ---@return table<string, string> ft_to_ts_name
 local function index_by_filetype(ts_specs)
@@ -115,8 +113,6 @@ local function start_ts_highlight(ctx, ts_specs, ft_to_ts_name)
         })
     end)
 end
-
-vim.opt.runtimepath:prepend(install_dir)
 
 local group = vim.api.nvim_create_augroup('self.treesitter.start')
 vim.api.nvim_create_autocmd('FileType', {

@@ -78,11 +78,7 @@ end
 function M.add_specs(lazy_specs)
     assert(not did_setup, 'plugins.lazy.add_specs() must be called before setup()')
 
-    -- 毎回通る起動パスなので vim.list_extend ではなく直接追加する.
-    local n = #specs
-    for i = 1, #lazy_specs do
-        specs[n + i] = lazy_specs[i]
-    end
+    vim.list_extend(specs, lazy_specs)
 end
 
 function M.setup()
