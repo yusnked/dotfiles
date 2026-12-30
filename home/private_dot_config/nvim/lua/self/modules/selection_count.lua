@@ -1,4 +1,9 @@
---- Visual mode 中のみポーリングして Selection count を更新.
+-- Visual mode 中のみポーリングして選択数を更新する.
+-- NOTE: ModeChanged や CursorMoved だけでは選択範囲の変更を網羅できない.
+--       例えば, 単語末尾での viw ではカーソル位置が変わらないまま選択範囲が変わる.
+--       選択範囲の変更を漏れなく通知する VisualChanged イベントが実装されたら,
+--       イベント駆動への移行を検討する.
+
 local M = {}
 
 local augroup_name = 'self.modules.selection_count'
@@ -61,21 +66,17 @@ local function calc_selection_count(mode, selection, pos1, pos2)
         exclusive = selection == 'exclusive',
     })
 
-    local chars, bytes = 0, 0
-    for i = 1, #region do
-        local line = region[i]
-        -- PERF: strchars は vim.str_utfindex の約3倍速い. (v0.12.4)
-        chars = chars + fn_strchars(line)
-        bytes = bytes + #line
-    end
-
+    -- 連結して一回の strchars で計算できるようにする.
+    local text = table.concat(region)
     -- 改行を文字数カウントに含める.
     local newlines = mode == 'V' and lines or lines - 1
-    chars = chars + newlines
-    bytes = bytes + newlines
 
-    ---@type self.modules.selection_count.Count
-    return { lines = lines, chars = chars, bytes = bytes }
+    -- PERF: strchars は vim.str_utfindex の約3倍速い (v0.12.4).
+    return {
+        lines = lines,
+        chars = fn_strchars(text) + newlines,
+        bytes = #text + newlines,
+    }
 end
 
 ---@param mode string
@@ -204,6 +205,12 @@ function M.setup(opts)
         end,
         desc = 'Resume selection count polling in Visual mode',
     })
+
+    -- 既に Visual モードだった場合, 即座に開始する.
+    if is_visual_mode(fn_mode()) then
+        update_count(opts)
+        poller.start()
+    end
 end
 
 function M.cleanup()

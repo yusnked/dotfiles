@@ -192,7 +192,18 @@ function M.config()
     }
 
     setup_statusline_abbrev_cwd()
-    setup_selection_count()
+
+    -- 最初の Visual モードまで selection_count モジュールの読み込みを遅延する.
+    if vim.fn.mode():find('^[vV\22]') then
+        setup_selection_count()
+    else
+        vim.api.nvim_create_autocmd('ModeChanged', {
+            group = vim.api.nvim_create_augroup('plugins.lualine.selection'),
+            pattern = '*:[vV\22]*',
+            once = true,
+            callback = setup_selection_count,
+        })
+    end
 end
 
 return M
