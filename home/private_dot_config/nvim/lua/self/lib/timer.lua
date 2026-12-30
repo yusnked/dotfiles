@@ -39,39 +39,44 @@ function M.debounce(fn, wait)
         timer:close()
     end
 
-    local function call(...)
+    local function on_timeout()
+        -- schedule 後に再呼び出しやキャンセルがあれば, 古い処理は実行しない.
+        local current = generation
+        vim.schedule(function()
+            if closed or current ~= generation then
+                return
+            end
+
+            local call_args = args
+            local call_nargs = nargs
+            args = nil
+            nargs = 0
+
+            if call_args then
+                fn(unpack(call_args, 1, call_nargs))
+            else
+                fn()
+            end
+        end)
+    end
+
+    local function call(_, ...)
         assert(not closed, 'debounced function is closed')
 
         generation = generation + 1
-        local current = generation
-
-        args = { ... }
+        -- 引数がない場合はテーブルを作らない.
         nargs = select('#', ...)
+        args = nargs > 0 and { ... } or nil
 
-        timer:stop()
-        timer:start(wait, 0, function()
-            vim.schedule(function()
-                if closed or current ~= generation then
-                    return
-                end
-
-                local call_args = args
-                local call_nargs = nargs
-                args = nil
-                nargs = 0
-
-                fn(unpack(call_args, 1, call_nargs))
-            end)
-        end)
+        -- libuv では動作中のタイマーも start で再設定できる.
+        timer:start(wait, 0, on_timeout)
     end
 
     return setmetatable({
         cancel = cancel,
         close = close,
     }, {
-        __call = function(_, ...)
-            return call(...)
-        end,
+        __call = call,
     })
 end
 

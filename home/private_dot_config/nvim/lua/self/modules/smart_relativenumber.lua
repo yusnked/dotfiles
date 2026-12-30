@@ -45,18 +45,11 @@ function M.setup(opts)
         vim.api.nvim_create_autocmd('WinScrolled', {
             group = group,
             callback = function()
-                -- ホットパスなのでスクロール継続中は最初に判定して早期 return する.
-                if is_scrolling then
-                    restore_after_scroll()
-                    return
+                if not is_scrolling then
+                    if not vim_o.number then return end
+                    is_scrolling = true
+                    vim_o.relativenumber = false
                 end
-
-                if not vim_o.number then
-                    return
-                end
-
-                is_scrolling = true
-                vim_o.relativenumber = false
                 restore_after_scroll()
             end,
             desc = 'Disable relativenumber while scrolling',
@@ -79,7 +72,7 @@ function M.setup(opts)
         group = group,
         callback = function()
             set_relativenumber(false)
-            if restore_after_scroll then
+            if is_scrolling and restore_after_scroll then
                 restore_after_scroll:cancel()
                 is_scrolling = false
             end
