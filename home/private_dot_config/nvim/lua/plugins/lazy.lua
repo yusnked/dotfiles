@@ -34,6 +34,8 @@ local opts = {
         },
     },
     pkg = { enabled = false },
+    -- spec ファイルの変更の監視を無効化する.
+    change_detection = { enabled = false },
     -- 遅い理由を調べたいときだけ有効にする.
     profiling = { loader = false, require = false },
 }
