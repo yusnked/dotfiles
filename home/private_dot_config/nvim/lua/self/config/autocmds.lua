@@ -71,3 +71,10 @@ autocmd('FocusLost', {
     end,
     desc = 'Setup clipboard_to_unnamed module',
 })
+
+autocmd('CmdlineEnter', {
+    group = augroup('bufdelete.setup'),
+    once = true,
+    callback = function() require('self.modules.bufdelete').setup() end,
+    desc = 'Setup bufdelete module',
+})
