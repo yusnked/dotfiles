@@ -33,7 +33,10 @@ local opts = {
             },
         },
     },
-    pkg = { enabled = false },
+    -- enabled = false でも更新時に lazy.pkg.update() が全プラグインを走査する.
+    -- vim.pack 用の pkg.json を packspec として解釈すると build の前でエラーが発生して
+    -- build 処理が止まる (実行されない) ため, sources も空にして完全に無効化する.
+    pkg = { enabled = false, sources = {} },
     -- spec ファイルの変更の監視を無効化する.
     change_detection = { enabled = false },
     -- 遅い理由を調べたいときだけ有効にする.
