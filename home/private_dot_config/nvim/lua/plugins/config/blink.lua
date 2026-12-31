@@ -17,10 +17,13 @@ end
 ---@param cmp blink.cmp.API
 ---@return boolean?
 local function cmdline_enter(cmp)
-    if not cmp.is_menu_visible() then return false end
-
-    local item = cmp.get_selected_item()
-    if item == nil then return false end
+    local item = cmp.is_menu_visible() and cmp.get_selected_item()
+    if not item then
+        -- fallback の <CR> では略語が展開されないため, <C-]> で展開してから確定する.
+        -- 'i' で入力待ちのキーより先に処理し, 'n' で <C-]> と <CR> の再マッピングを防ぐ.
+        vim.api.nvim_feedkeys(vim.keycode('<C-]><CR>'), 'in', false)
+        return true
+    end
 
     -- 選択項目がディレクトリなら確定するだけで, コマンドの実行はしない.
     local text = item.textEdit and item.textEdit.newText or item.label or ''
