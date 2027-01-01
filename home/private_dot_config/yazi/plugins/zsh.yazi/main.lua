@@ -149,7 +149,7 @@ local function run(cwd, payload)
     end
 end
 
-function M:entry()
+function M.entry()
     -- ビジュアルモードを解除してから選択状態を取得する.
     ya.emit('escape', { visual = true })
 
