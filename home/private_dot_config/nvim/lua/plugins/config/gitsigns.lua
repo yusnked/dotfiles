@@ -1,11 +1,11 @@
 local M = {}
 
-function M.on_attach(bufnr)
+function M.on_attach(buf)
     local gitsigns = require('gitsigns')
 
     local function map(mode, lhs, rhs, opts)
         opts = opts or {}
-        opts.buffer = bufnr
+        opts.buffer = buf
         vim.keymap.set(mode, lhs, rhs, opts)
     end
 
@@ -86,6 +86,13 @@ function M.on_attach(bufnr)
 
     -- which-key.nvim
     require('which-key').add { '<leader>h', group = 'git hunk' }
+end
+
+---@param plugin LazyPlugin
+function M.config(plugin)
+    -- :Gitsigns で先にロードされた場合も, 待機中の autocmd は不要になる.
+    require('plugins.util').clear(plugin)
+    require('gitsigns').setup { on_attach = M.on_attach }
 end
 
 return M

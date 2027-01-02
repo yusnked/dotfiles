@@ -26,7 +26,7 @@ require('self.treesitter')
 require('self.lsp')
 
 local lazy = require('plugins.lazy')
-lazy.add_specs { { import = 'plugins.spec' } }
+lazy.add_specs { { import = 'plugins.specs' } }
 
 require('profiles')
 

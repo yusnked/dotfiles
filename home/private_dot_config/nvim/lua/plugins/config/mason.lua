@@ -1,6 +1,10 @@
+-- require('mason')
+
 local M = {}
 
-local lsp_specs = require('self.lsp.specs')
+---@type MasonSettings
+M.opts = { PATH = 'skip' }
+
 local registry = require('mason-registry')
 
 ---@param msg string
@@ -37,6 +41,7 @@ local function install_package(lsp_name, mason_name)
         return
     end
 
+    local lsp_specs = require('self.lsp.specs')
     local version = vim.tbl_get(lsp_specs[lsp_name] or {}, 'version')
 
     -- 非同期でインストールする.

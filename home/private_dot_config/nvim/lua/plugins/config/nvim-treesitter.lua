@@ -1,5 +1,17 @@
 local M = {}
 
+-- tree-sitter CLI が存在しない場合はプラグインの更新を抑止し,
+-- パーサーとクエリの互換性が崩れることを防ぐ.
+function M.pin()
+    -- lazy.nvim は更新時に spec を読み直すため, その都度取得する.
+    for _, plugin in ipairs(require('lazy').plugins()) do
+        if plugin.name == 'nvim-treesitter' then
+            plugin.pin = vim.fn.executable('tree-sitter') ~= 1
+            return
+        end
+    end
+end
+
 function M.build()
     -- :Lazy restore は pin よりもロックファイルを優先するので, build 時にも CLI の有無を確認する.
     if vim.fn.executable('tree-sitter') ~= 1 then

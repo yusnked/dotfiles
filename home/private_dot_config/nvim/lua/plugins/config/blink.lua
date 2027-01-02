@@ -102,4 +102,10 @@ M.opts = {
     },
 }
 
+function M.config()
+    local cmp = require('blink.cmp')
+    vim.o.wildmenu = false
+    cmp.setup(M.opts)
+end
+
 return M
